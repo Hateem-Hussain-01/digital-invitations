@@ -51,7 +51,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#F4EFE6] text-[#101010]">
+    <footer className="bg-[#F4EFE6] text-[#101010]" data-reveal>
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:grid-cols-3 sm:px-6">
         <nav aria-label="Quick links">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#101010]">

@@ -170,35 +170,6 @@ function viewerHref(slug: string): string {
   return `/designs/${slug}`;
 }
 
-/** Real features only — no offers, no prices, no testimonials. */
-const PROMO_FEATURES: { title: string; text: string }[] = [
-  { title: "Free Forever", text: "Every design, every feature free." },
-  {
-    title: "Your Invitation Is a Website",
-    text: "Every invitation gets its own shareable web page.",
-  },
-  { title: "RSVP Tracking", text: "Guests reply on the invitation." },
-  { title: "Share on WhatsApp", text: "Send the link, no app needed." },
-];
-
-function PromoTile({ features }: { features: { title: string; text: string }[] }) {
-  return (
-    <div className="flex flex-col justify-center gap-5 rounded-2xl border border-[#e3d5b8] bg-[#fbf6ea] p-6 text-center">
-      {features.map((f) => (
-        <div key={f.title}>
-          <p className="text-sm text-[#b78829]" aria-hidden="true">
-            &#10022;
-          </p>
-          <p className="font-display mt-1 text-xl font-semibold leading-snug text-[#101010]">
-            {f.title}
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-[#6b5d4f]">{f.text}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function DesignCard({ inv }: { inv: InvitationInfo }) {
   const articleRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -290,7 +261,7 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
   return (
     <article
       ref={articleRef}
-      className="di-card-tilt flex flex-col"
+      className="di-card-tilt flex flex-col rounded-2xl border border-[#e3d5b8] bg-[#fbf6ea] p-4 pb-6"
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       onMouseMove={onMove}
@@ -364,9 +335,9 @@ export interface DesignGalleryProps {
 /**
  * The designs catalog: filter bar (category pills, colour + sort
  * dropdowns, search), a live result count, and a 5-column product grid
- * of scaled live design previews, with real-feature promo tiles mixed in
- * after the 4th and 9th cards. The full interactive designs live on the
- * viewer pages (/designs/[slug]) now, not inline in the gallery.
+ * of scaled live design previews — 14 design cards only, no promo tiles.
+ * The full interactive designs live on the viewer pages (/designs/[slug])
+ * now, not inline in the gallery.
  */
 export function DesignGallery({
   initialCategory = "all",
@@ -412,22 +383,12 @@ export function DesignGallery({
     { value: "birthday", label: "Birthday" },
   ];
 
-  // Grid items: cards with a promo tile after the 4th and 9th cards.
-  // Each tile carries two of the four real features, so all four appear.
-  const gridItems: ReactNode[] = [];
-  visible.forEach((inv, i) => {
-    gridItems.push(<DesignCard key={inv.slug} inv={inv} />);
-    if (i === 3) {
-      gridItems.push(
-        <PromoTile key="promo-1" features={[PROMO_FEATURES[0], PROMO_FEATURES[1]]} />,
-      );
-    }
-    if (i === 8) {
-      gridItems.push(
-        <PromoTile key="promo-2" features={[PROMO_FEATURES[2], PROMO_FEATURES[3]]} />,
-      );
-    }
-  });
+  // Grid items: the 14 design cards only. (The four real features used
+  // to sit in promo tiles here; they now live in two sections above the
+  // grid on the homepage, so the grid is uninterrupted.)
+  const gridItems: ReactNode[] = visible.map((inv) => (
+    <DesignCard key={inv.slug} inv={inv} />
+  ));
 
   return (
     <div className="bg-white">

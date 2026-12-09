@@ -366,14 +366,133 @@ body {
   .animate-fade-up,
   .animate-float,
   .di-shimmer,
-  .reveal {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .reveal,
+  .di-hero-fan,
+  .di-hero-eyebrow,
+  .di-hero-title,
+  .di-hero-rule,
+  .di-hero-copy,
+  .di-hero-cta,
+  .di-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   .di-shimmer {
     color: var(--di-gold);
     -webkit-text-fill-color: var(--di-gold);
   }
+}
+
+/* ---- Hero entrance (landing page, plays once on load, ~1s total) ----
+   Transform/opacity only, so nothing shifts layout. The `from` state is
+   applied only while the animation runs (fill mode `backwards`); the base
+   style is fully visible, so with animations off the hero is just there. */
+@keyframes di-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fanned cards: rise + settle into their own fan angle. The `rotate`
+   property is the same one Tailwind's rotate-* classes set, and the
+   --di-fan-to value on each card matches its class (-3deg / 1deg / 3deg),
+   so when the animation ends the card rests exactly where the class puts
+   it — no snap. Per-card angles/delays live on .di-hero-collage below. */
+@keyframes di-hero-fan {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    rotate: var(--di-fan-from, 0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    rotate: var(--di-fan-to, 0deg);
+  }
+}
+
+/* Short gold double rule under the hero heading; draws in from the centre. */
+@keyframes di-hero-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.di-hero-fan {
+  animation: di-hero-fan 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.di-hero-collage > .di-hero-fan:nth-child(1) {
+  --di-fan-from: -9deg;
+  --di-fan-to: -3deg;
+  animation-delay: 0.05s;
+}
+
+.di-hero-collage > .di-hero-fan:nth-child(2) {
+  --di-fan-from: -4deg;
+  --di-fan-to: 1deg;
+  animation-delay: 0.16s;
+}
+
+.di-hero-collage > .di-hero-fan:nth-child(3) {
+  --di-fan-from: 8deg;
+  --di-fan-to: 3deg;
+  animation-delay: 0.27s;
+}
+
+.di-hero-eyebrow {
+  animation: di-hero-rise 0.5s ease backwards;
+}
+
+.di-hero-title {
+  animation: di-hero-rise 0.55s ease backwards;
+  animation-delay: 0.08s;
+}
+
+.di-hero-rule {
+  transform-origin: center;
+  animation: di-hero-rule 0.6s ease backwards;
+  animation-delay: 0.2s;
+}
+
+.di-hero-copy {
+  animation: di-hero-rise 0.55s ease backwards;
+  animation-delay: 0.18s;
+}
+
+.di-hero-cta {
+  animation: di-hero-rise 0.55s ease backwards;
+  animation-delay: 0.28s;
+}
+
+/* ---- Scroll reveals (IntersectionObserver, JS adds .di-reveal) ----
+   Fail-visible by construction: the hidden state exists ONLY when JS adds
+   .di-reveal. No JS (or reduced motion) means no class, so the content is
+   simply visible. JS removes both classes ~700ms after the reveal finishes,
+   so the element's own transitions (e.g. .di-card hover) come back intact. */
+.di-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.di-reveal.di-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }

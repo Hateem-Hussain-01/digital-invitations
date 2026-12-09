@@ -1,5 +1,6 @@
 import Navbar from "@/components/chrome/Navbar";
 import Footer from "@/components/chrome/Footer";
+import ScrollReveals from "@/components/ScrollReveals";
 import "../designs.css";
 
 export default function SiteLayout({
@@ -16,6 +17,7 @@ export default function SiteLayout({
       <Navbar />
       <main>{children}</main>
       <Footer />
+      <ScrollReveals />
     </>
   );
 }

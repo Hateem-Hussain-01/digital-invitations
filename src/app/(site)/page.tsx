@@ -14,29 +14,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FEATURES = [
-  {
-    icon: "✦",
-    title: "Create in minutes",
-    body: "Pick a design, fill in your event details, and your invitation is ready to share — no design skills needed.",
-  },
-  {
-    icon: "♥",
-    title: "Share on WhatsApp",
-    body: "Send your invitation as a link to family and friends, wherever they are. No app to install, no printing.",
-  },
-  {
-    icon: "✓",
-    title: "RSVP tracking",
-    body: "Guests reply right on the invitation, so you always know who is coming and how many seats to plan for.",
-  },
-  {
-    icon: "🎁",
-    title: "Free forever",
-    body: "Every design, every feature — free. No trials, no paywalls, no hidden charges.",
-  },
-];
-
 const STEPS = [
   {
     step: "1",
@@ -109,21 +86,25 @@ export default function LandingPage() {
       <section className="bg-[#F4EFE6]">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
           {/* Collage of 3 mini design previews */}
-          <div className="order-2 flex items-start justify-center lg:order-1">
-            <MiniPreview slug="sheesh-mahal" className="-rotate-3" />
-            <MiniPreview slug="royal-mughal" className="-ml-10 mt-8 rotate-1" />
-            <MiniPreview slug="gold-envelope" className="-ml-10 mt-2 rotate-3" />
+          <div className="di-hero-collage order-2 flex items-start justify-center lg:order-1">
+            <MiniPreview slug="sheesh-mahal" className="di-hero-fan -rotate-3" />
+            <MiniPreview slug="royal-mughal" className="di-hero-fan -ml-10 mt-8 rotate-1" />
+            <MiniPreview slug="gold-envelope" className="di-hero-fan -ml-10 mt-2 rotate-3" />
           </div>
           <div className="order-1 text-center lg:order-2 lg:text-left">
-            <p className="di-eyebrow lg:text-left">Wedding &amp; Birthday Invitations</p>
-            <h1 className="font-display mt-4 text-4xl leading-tight font-bold tracking-tight text-[#101010] sm:text-5xl md:text-6xl">
+            <p className="di-eyebrow di-hero-eyebrow lg:text-left">Wedding &amp; Birthday Invitations</p>
+            <h1 className="di-hero-title font-display mt-4 text-4xl leading-tight font-bold tracking-tight text-[#101010] sm:text-5xl md:text-6xl">
               WEDDING INVITATIONS
             </h1>
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-[#6b5d4f] sm:text-lg lg:mx-0">
+            <div
+              aria-hidden="true"
+              className="di-hero-rule mx-auto mt-5 h-0 w-12 border-t-[3px] border-double border-[#c8993f] lg:mx-0"
+            />
+            <p className="di-hero-copy mx-auto mt-5 max-w-md text-base leading-relaxed text-[#6b5d4f] sm:text-lg lg:mx-0">
               Beautiful digital invitations — free forever. Pick a design, add
               your details, and share the link.
             </p>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
+            <div className="di-hero-cta mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
               <Link href="/create" className="di-btn-gold w-full sm:w-auto">
                 Create Your Invitation
               </Link>
@@ -135,45 +116,90 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Free forever — top feature section */}
+      <section className="border-t border-[#eeeeee] bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div data-reveal>
+            <p className="di-eyebrow text-center">No cost, no catch</p>
+            <h2 className="di-section-title mt-3 text-center">
+              Free forever, made to share
+            </h2>
+            <div className="di-gold-divider" aria-hidden="true">
+              <span>✦</span>
+            </div>
+          </div>
+          <div className="mt-10 grid gap-10 sm:grid-cols-2">
+            <div data-reveal data-reveal-delay="0">
+              <p className="text-sm text-[#b78829]" aria-hidden="true">
+                ✦
+              </p>
+              <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
+                Free Forever
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#6b5d4f]">
+                Every design, every feature — free. No trials, no paywalls,
+                no hidden charges.
+              </p>
+            </div>
+            <div data-reveal data-reveal-delay="90">
+              <p className="text-sm text-[#b78829]" aria-hidden="true">
+                ✦
+              </p>
+              <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
+                Your Invitation Is a Website
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#6b5d4f]">
+                Every invitation gets its own shareable web page.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Replies — top feature section */}
+      <section className="border-t border-[#eeeeee] bg-[#F4EFE6]">
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div data-reveal>
+            <p className="di-eyebrow text-center">For hosts &amp; guests</p>
+            <h2 className="di-section-title mt-3 text-center">
+              Replies without the chasing
+            </h2>
+            <div className="di-gold-divider" aria-hidden="true">
+              <span>✦</span>
+            </div>
+          </div>
+          <div className="mt-10 grid gap-10 sm:grid-cols-2">
+            <div data-reveal data-reveal-delay="0">
+              <p className="text-sm text-[#b78829]" aria-hidden="true">
+                ✦
+              </p>
+              <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
+                RSVP Tracking
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#6b5d4f]">
+                Guests reply right on the invitation, so you always know who
+                is coming and how many seats to plan for.
+              </p>
+            </div>
+            <div data-reveal data-reveal-delay="90">
+              <p className="text-sm text-[#b78829]" aria-hidden="true">
+                ✦
+              </p>
+              <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
+                Share on WhatsApp
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-[#6b5d4f]">
+                Send your invitation as a link to family and friends,
+                wherever they are. No app to install, no printing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Template gallery */}
       <section className="border-t border-[#eeeeee] py-6">
         <DesignGallery />
-      </section>
-
-      {/* Features */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <p className="di-ornament" aria-hidden="true">
-          ✦ ❦ ✦
-        </p>
-        <p className="di-eyebrow text-center">Why choose us</p>
-        <h2 className="di-section-title mt-3 text-center">
-          Everything you need, nothing you don&apos;t
-        </h2>
-        <div className="di-gold-divider" aria-hidden="true">
-          <span>✦</span>
-        </div>
-        <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-[#6b5d4f]">
-          From the first template to the last RSVP, the whole thing stays
-          simple.
-        </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((feature) => (
-            <article key={feature.title} className="di-card p-6">
-              <p
-                aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#fcf9f2] text-lg text-[#b49241] ring-1 ring-[#eed591]"
-              >
-                {feature.icon}
-              </p>
-              <h3 className="font-display mt-4 text-lg font-semibold text-[#101010]">
-                {feature.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6b5d4f]">
-                {feature.body}
-              </p>
-            </article>
-          ))}
-        </div>
       </section>
 
       {/* How It Works */}
@@ -181,20 +207,27 @@ export default function LandingPage() {
         id="how-it-works"
         className="mx-auto w-full max-w-6xl scroll-mt-20 border-t border-[#eeeeee] px-4 py-14 sm:px-6 sm:py-20"
       >
-        <p className="di-ornament" aria-hidden="true">
-          ✦ ❦ ✦
-        </p>
-        <p className="di-eyebrow text-center">How it works</p>
-        <h2 className="di-section-title mt-3 text-center">How It Works</h2>
-        <div className="di-gold-divider" aria-hidden="true">
-          <span>✦</span>
+        <div data-reveal>
+          <p className="di-ornament" aria-hidden="true">
+            ✦ ❦ ✦
+          </p>
+          <p className="di-eyebrow text-center">How it works</p>
+          <h2 className="di-section-title mt-3 text-center">How It Works</h2>
+          <div className="di-gold-divider" aria-hidden="true">
+            <span>✦</span>
+          </div>
+          <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-[#6b5d4f]">
+            Three simple steps.
+          </p>
         </div>
-        <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-[#6b5d4f]">
-          Three simple steps.
-        </p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {STEPS.map((item) => (
-            <article key={item.step} className="di-card p-6 text-center">
+          {STEPS.map((item, i) => (
+            <article
+              key={item.step}
+              className="di-card p-6 text-center"
+              data-reveal
+              data-reveal-delay={i * 100}
+            >
               <p className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#a31621] text-lg font-bold text-[#f4efe6] ring-4 ring-[#eed591]">
                 {item.step}
               </p>
@@ -212,20 +245,20 @@ export default function LandingPage() {
       {/* SEO text */}
       <section className="border-t border-[#eeeeee] bg-white">
         <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 className="di-section-title text-center">
+          <h2 className="di-section-title text-center" data-reveal>
             Free Digital Wedding Invitations
           </h2>
-          <div className="di-gold-divider" aria-hidden="true">
+          <div className="di-gold-divider" aria-hidden="true" data-reveal data-reveal-delay="60">
             <span>✦</span>
           </div>
-          <p className="mt-6 text-base leading-relaxed text-[#6b5d4f]">
+          <p className="mt-6 text-base leading-relaxed text-[#6b5d4f]" data-reveal data-reveal-delay="120">
             A digital wedding invitation is the simplest way to invite your
             family and friends. Choose one of our designs — from the emerald
             Sheesh Mahal doors to the cream Royal Mughal curtains — add the
             names, date and venue, and your invitation is ready to share.
             There is nothing to print, nothing to post, and nothing to pay.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-[#6b5d4f]">
+          <p className="mt-4 text-base leading-relaxed text-[#6b5d4f]" data-reveal data-reveal-delay="180">
             Share the link on WhatsApp and your guests open it straight away,
             on any phone. They can see the countdown, the event details for
             the Mehndi, Baraat and Walima, and reply with their RSVP right on
@@ -237,16 +270,22 @@ export default function LandingPage() {
       {/* FAQ */}
       <section className="border-t border-[#eeeeee] bg-white">
         <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="di-eyebrow text-center">Good to know</p>
-          <h2 className="di-section-title mt-3 text-center">
-            Frequently Asked Questions
-          </h2>
-          <div className="di-gold-divider" aria-hidden="true">
-            <span>✦</span>
+          <div data-reveal>
+            <p className="di-eyebrow text-center">Good to know</p>
+            <h2 className="di-section-title mt-3 text-center">
+              Frequently Asked Questions
+            </h2>
+            <div className="di-gold-divider" aria-hidden="true">
+              <span>✦</span>
+            </div>
           </div>
           <div className="mt-10 space-y-8">
-            {FAQS.map((faq) => (
-              <article key={faq.question}>
+            {FAQS.map((faq, i) => (
+              <article
+                key={faq.question}
+                data-reveal
+                data-reveal-delay={i * 60}
+              >
                 <h3 className="font-display text-lg font-semibold text-[#101010]">
                   {faq.question}
                 </h3>
@@ -269,7 +308,7 @@ export default function LandingPage() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-10 -right-6 h-40 w-40 rounded-full border-2 border-[#c8993f]/60"
         />
-        <div className="relative mx-auto w-full max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-16">
+        <div className="relative mx-auto w-full max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-16" data-reveal>
           <p className="di-eyebrow text-[#e9c979]">Begin today</p>
           <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#f4efe6] sm:text-3xl">
             Ready to create{" "}
