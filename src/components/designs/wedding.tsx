@@ -14,16 +14,17 @@ import {
 } from "@/data/invite-types";
 import { Countdown, Em, Lines, WeddingRsvp } from "../shared";
 
-export function Design1({ data, mode, rsvpSlug }: DesignProps) {
+export function Design1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
   return (
@@ -101,14 +102,14 @@ export function Design1({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Doors overlay */}
-              <div className="doors" id="doors1" onClick={() => setOpened(true)}>
+              <div className="doors" id="doors1" onClick={() => setManualOpened(true)}>
                 <div className="door left"></div>
                 <div className="door right"></div>
                 <div className="door-brand">
                   <p className="b1">{d.designer} · {d.title}</p>
                   <p className="b2">{n0} &amp; {n1}</p>
                 </div>
-                <button className="medallion" id="medallion1" onClick={() => setOpened(true)} type="button" aria-label="Open the Sheesh Mahal invitation">
+                <button className="medallion" id="medallion1" onClick={() => setManualOpened(true)} type="button" aria-label="Open the Sheesh Mahal invitation">
                   <svg viewBox="0 0 62 62" aria-hidden="true"><g fill="none" stroke="#5e430e" strokeWidth="1.6"><circle cx="31" cy="31" r="27" strokeOpacity=".55"/><circle cx="31" cy="31" r="19"/></g><g fill="#5e430e"><path d="M31 16 L34.5 27.5 L46 31 L34.5 34.5 L31 46 L27.5 34.5 L16 31 L27.5 27.5 Z"/><circle cx="31" cy="31" r="3.2" fill="#fdf3d0"/></g></svg>
                 </button>
                 <p className="door-hint">Touch the medallion to enter</p>
@@ -124,22 +125,23 @@ export function Design1({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design2({ data, mode, rsvpSlug }: DesignProps) {
+export function Design2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -237,7 +239,7 @@ export function Design2({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Curtains overlay */}
-              <div className="curtains" id="curtains2" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Royal Mughal invitation">
+              <div className="curtains" id="curtains2" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Royal Mughal invitation">
                 <div className="curtain left"></div>
                 <div className="curtain right"></div>
                 <div className="curtain-top"></div>
@@ -264,22 +266,23 @@ export function Design2({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design3({ data, mode, rsvpSlug }: DesignProps) {
+export function Design3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -353,7 +356,7 @@ export function Design3({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: black palace doors */}
-              <div className="open-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Siyah-o-Zar invitation">
+              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Siyah-o-Zar invitation">
                 <div className="sz-door left"></div>
                 <div className="sz-door right"></div>
                 <div className="veil-brand">
@@ -374,22 +377,23 @@ export function Design3({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design4({ data, mode, rsvpSlug }: DesignProps) {
+export function Design4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -475,7 +479,7 @@ export function Design4({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: jasmine garland curtains */}
-              <div className="open-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Motia Raat invitation">
+              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Motia Raat invitation">
                 <div className="mr-curtain left"></div>
                 <div className="mr-curtain right"></div>
                 <div className="veil-brand">
@@ -499,22 +503,23 @@ export function Design4({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design5({ data, mode, rsvpSlug }: DesignProps) {
+export function Design5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -588,7 +593,7 @@ export function Design5({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: brick arch gates */}
-              <div className="open-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Kashi Mahal invitation">
+              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Kashi Mahal invitation">
                 <div className="km-gate left"></div>
                 <div className="km-gate right"></div>
                 <div className="veil-brand">
@@ -609,22 +614,23 @@ export function Design5({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design6({ data, mode, rsvpSlug }: DesignProps) {
+export function Design6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -708,7 +714,7 @@ export function Design6({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: rose-covered panels */}
-              <div className="open-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Gulistan invitation">
+              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Gulistan invitation">
                 <div className="gl-panel left"></div>
                 <div className="gl-panel right"></div>
                 <div className="veil-brand">
@@ -734,23 +740,24 @@ export function Design6({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design7({ data, mode, rsvpSlug }: DesignProps) {
+export function Design7({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
   const dl = datelineParts(ev[1]?.date ?? "");
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -829,7 +836,7 @@ export function Design7({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: ivory cover that lifts */}
-              <div className="open-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Noor Mahal invitation">
+              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Noor Mahal invitation">
                 <div className="nm-cover"></div>
                 <div className="veil-brand">
                   <p className="b1">{d.designer} · {d.title}</p>
@@ -849,22 +856,23 @@ export function Design7({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Design8({ data, mode, rsvpSlug }: DesignProps) {
+export function Design8({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const scrollRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
     const openOnKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setOpened(true);
+        setManualOpened(true);
       }
     };
   return (
@@ -944,7 +952,7 @@ export function Design8({ data, mode, rsvpSlug }: DesignProps) {
               </div>
 
               {/* Veil: the great mandala */}
-              <div className="open-veil ws-veil" onClick={() => setOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Written in the Stars invitation">
+              <div className="open-veil ws-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Written in the Stars invitation">
                 <div className="veil-brand">
                   <p className="b1">{d.designer}</p>
                   <p className="b2">{d.title}</p>

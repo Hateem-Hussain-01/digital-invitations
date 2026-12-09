@@ -102,7 +102,7 @@ export interface InviteData {
   coverSub?: string;
   /** Default guest-count option on the birthday RSVP form. */
   defaultCount?: string;
-  /** Barat save-the-date schedule lines. */
+  /** Baraat save-the-date schedule lines. */
   schedule?: string[];
   /** Gold Envelope thank-you contact lines. */
   contactLines?: { label: string; value: string }[];
@@ -116,6 +116,10 @@ export interface DesignProps {
   /** Slug the RSVP forms submit under: the design's own slug in demo
    *  mode, the user's invitation slug in live mode. */
   rsvpSlug: string;
+  /** Grid-preview hover only: when true, the design renders with its
+   *  cover open so the card can auto-scroll through the invitation.
+   *  Never set on viewer / live-invite renders. */
+  previewHover?: boolean;
 }
 
 export const SAMPLE_DATA: Record<string, InviteData> = {
@@ -677,7 +681,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     slug: "barat-red",
     template: "barat-red",
     kind: "wedding",
-    title: "The Barat — Umer & Asma",
+    title: "The Baraat — Umer & Asma",
     names: ["Umer", "Asma"],
     fullNames: ["Umer Afzal", "Asma Amir"],
     hostName: "Mr. & Mrs. Amir Khan",
@@ -687,7 +691,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     schedule: ["8:00 PM (Welcoming)", "10:00 PM (Nikkah)", "11:00 PM (Rukhsati)"],
     events: [
       {
-        name: "Barat",
+        name: "Baraat",
         date: "2029-11-29",
         time: "8:00 PM (Welcoming)",
         time24: "20:00",
@@ -744,7 +748,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
           "https://www.google.com/maps/search/?api=1&query=The+Courtyard+Lahore",
       },
       {
-        name: "Barat",
+        name: "Baraat",
         date: "2027-03-15",
         time: "7:00 PM",
         time24: "19:00",
