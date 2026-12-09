@@ -22,15 +22,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const inv = INVITATION_BY_SLUG[slug];
-  if (!inv) return { title: "Design Not Found — Digital Invitations" };
+  if (!inv) return { title: "Design Not Found - Digital Invitations" };
   return {
-    title: `${inv.name} — Digital Invitations`,
+    title: `${inv.name} - Digital Invitations`,
     description: `View the ${inv.name} ${inv.categoryLabel.toLowerCase()} design and use it for your own invitation. Free.`,
   };
 }
 
 /**
- * Design viewer — the full interactive design (tap-to-open, countdown,
+ * Design viewer - the full interactive design (tap-to-open, countdown,
  * RSVP) in demo mode, on a minimal white page so the design itself is
  * the focus. Standalone slugs redirect to their own pages; anything
  * else unknown is a 404.

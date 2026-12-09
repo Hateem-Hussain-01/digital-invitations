@@ -3,11 +3,11 @@ import Link from "next/link";
 import { DesignBySlug, DesignGallery } from "@/components/TemplateRenderer";
 
 export const metadata: Metadata = {
-  title: "Digital Invitations — Wedding & Birthday Invitations",
+  title: "Digital Invitations - Wedding & Birthday Invitations",
   description:
     "Create beautiful digital wedding and birthday invitations in minutes, share on WhatsApp, and track RSVPs.",
   openGraph: {
-    title: "Digital Invitations — Wedding & Birthday Invitations",
+    title: "Digital Invitations - Wedding & Birthday Invitations",
     description:
       "Create beautiful digital wedding and birthday invitations in minutes, share on WhatsApp, and track RSVPs.",
     type: "website",
@@ -23,7 +23,7 @@ const STEPS = [
   {
     step: "2",
     title: "Add your details",
-    body: "Add names, date, venue and your message — the invitation updates instantly.",
+    body: "Add names, date, venue and your message - the invitation updates instantly.",
   },
   {
     step: "3",
@@ -36,7 +36,7 @@ const FAQS = [
   {
     question: "Is it really free?",
     answer:
-      "Yes. Every design and every feature is free forever — there are no trials, no paywalls, and no hidden charges.",
+      "Yes. Every design and every feature is free forever - there are no trials, no paywalls, and no hidden charges.",
   },
   {
     question: "How do I create an invitation?",
@@ -46,7 +46,7 @@ const FAQS = [
   {
     question: "Do my guests need an account?",
     answer:
-      "No. Guests open your invitation from the link you share — no account, no app to install, and no sign-up.",
+      "No. Guests open your invitation from the link you share - no account, no app to install, and no sign-up.",
   },
   {
     question: "How does RSVP tracking work?",
@@ -101,7 +101,7 @@ export default function LandingPage() {
               className="di-hero-rule mx-auto mt-5 h-0 w-12 border-t-[3px] border-double border-[#c8993f] lg:mx-0"
             />
             <p className="di-hero-copy mx-auto mt-5 max-w-md text-base leading-relaxed text-[#6b5d4f] sm:text-lg lg:mx-0">
-              Beautiful digital invitations — free forever. Pick a design, add
+              Beautiful digital invitations - free forever. Pick a design, add
               your details, and share the link.
             </p>
             <div className="di-hero-cta mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start sm:justify-center">
@@ -116,7 +116,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Free forever — top feature section */}
+      {/* Free forever - top feature section */}
       <section className="border-t border-[#eeeeee] bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div data-reveal>
@@ -137,7 +137,7 @@ export default function LandingPage() {
                 Free Forever
               </h3>
               <p className="mt-2 text-base leading-relaxed text-[#6b5d4f]">
-                Every design, every feature — free. No trials, no paywalls,
+                Every design, every feature - free. No trials, no paywalls,
                 no hidden charges.
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Replies — top feature section */}
+      {/* Replies - top feature section */}
       <section className="border-t border-[#eeeeee] bg-[#F4EFE6]">
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div data-reveal>
@@ -253,8 +253,8 @@ export default function LandingPage() {
           </div>
           <p className="mt-6 text-base leading-relaxed text-[#6b5d4f]" data-reveal data-reveal-delay="120">
             A digital wedding invitation is the simplest way to invite your
-            family and friends. Choose one of our designs — from the emerald
-            Sheesh Mahal doors to the cream Royal Mughal curtains — add the
+            family and friends. Choose one of our designs - from the emerald
+            Sheesh Mahal doors to the cream Royal Mughal curtains - add the
             names, date and venue, and your invitation is ready to share.
             There is nothing to print, nothing to post, and nothing to pay.
           </p>
@@ -262,7 +262,7 @@ export default function LandingPage() {
             Share the link on WhatsApp and your guests open it straight away,
             on any phone. They can see the countdown, the event details for
             the Mehndi, Baraat and Walima, and reply with their RSVP right on
-            the invitation — so you always know who is coming.
+            the invitation - so you always know who is coming.
           </p>
         </div>
       </section>
@@ -320,7 +320,7 @@ export default function LandingPage() {
             <span>✦</span>
           </div>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-[#f4efe6]/85">
-            Pick a design, add your details, and share the link — it takes
+            Pick a design, add your details, and share the link - it takes
             just a few minutes.
           </p>
           <Link href="/create" className="di-btn-gold mt-7 inline-block">

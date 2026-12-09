@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { DesignGallery } from "@/components/TemplateRenderer";
 
 export const metadata: Metadata = {
-  title: "Wedding Invitations — Digital Invitations",
+  title: "Wedding Invitations - Digital Invitations",
   description:
     "Browse all wedding and birthday invitation designs. Tap any design to open it and try it like a guest would.",
   openGraph: {
-    title: "Wedding Invitations — Digital Invitations",
+    title: "Wedding Invitations - Digital Invitations",
     description:
       "Browse all wedding and birthday invitation designs. Tap any design to open it and try it like a guest would.",
     type: "website",
@@ -38,7 +38,7 @@ export default async function DesignsPage({
             Wedding Invitations
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6b5d4f]">
-            Beautiful digital invitations — free forever. Pick a design, add
+            Beautiful digital invitations - free forever. Pick a design, add
             your details, and share the link.
           </p>
         </div>

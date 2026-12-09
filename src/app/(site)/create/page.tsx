@@ -52,7 +52,7 @@ const PREVIEW_MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-/** "27 July 2027" — RSVP deadline, 14 days before the given date. */
+/** "27 July 2027" - RSVP deadline, 14 days before the given date. */
 function rsvpDeadlineFor(isoDate: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate);
   if (!m) return "";
@@ -242,7 +242,7 @@ export default function CreatePage() {
     if (message.trim()) data.message = message.trim();
     if (kind === "wedding") {
       // Full names / parents: the designs print these, and anything left
-      // out falls back to the template's sample people — so default the
+      // out falls back to the template's sample people - so default the
       // full names to the first names and suppress sample parents.
       const fullNames = [fullName1.trim() || name1.trim(), fullName2.trim() || name2.trim()].filter(Boolean);
       if (fullNames.length > 0) data.fullNames = fullNames;
@@ -413,7 +413,7 @@ export default function CreatePage() {
             </h1>
             <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-stone-600">
               You need an account to create and save your own invitations. Log
-              in or sign up — it&apos;s free — and your designs will be saved
+              in or sign up - it&apos;s free - and your designs will be saved
               to your account.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -447,7 +447,7 @@ export default function CreatePage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       {/* Template CSS + fonts for the live preview. The barat / gold-envelope
           stylesheets set body{display:flex; overflow:hidden} for their
-          standalone pages — neutralise that here so the creator form itself
+          standalone pages - neutralise that here so the creator form itself
           stays usable while the preview is styled. */}
       <link rel="stylesheet" href={cssHref} />
       {(cssHref !== "/css/designs.css") && (
@@ -472,7 +472,7 @@ export default function CreatePage() {
         )}
       </h1>
       <p className="mt-2 text-base text-stone-600">
-        Pick a design, fill in your own details, and publish — free.
+        Pick a design, fill in your own details, and publish - free.
       </p>
 
       {/* Step indicator */}
@@ -501,7 +501,7 @@ export default function CreatePage() {
         ))}
       </ol>
 
-      {/* Step 1 — template picker */}
+      {/* Step 1 - template picker */}
       <section className="mt-10">
         <p className="di-eyebrow">Step 1</p>
         <h2 className="di-section-title">Choose a design</h2>
@@ -528,7 +528,7 @@ export default function CreatePage() {
       </section>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
-        {/* Step 2 — form */}
+        {/* Step 2 - form */}
         <section>
           <p className="di-eyebrow">Step 2</p>
           <h2 className="di-section-title">Your details</h2>
@@ -683,7 +683,7 @@ export default function CreatePage() {
             </div>
           </div>
 
-          {/* Step 3 — publish */}
+          {/* Step 3 - publish */}
           <section className="mt-10">
             <p className="di-eyebrow">Step 3</p>
             <h2 className="di-section-title">Publish</h2>

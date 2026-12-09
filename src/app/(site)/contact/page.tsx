@@ -11,7 +11,7 @@ export default function ContactPage() {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = `Message from ${name || "a visitor"} — Digital Invitations`;
+    const subject = `Message from ${name || "a visitor"} - Digital Invitations`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
@@ -36,7 +36,7 @@ export default function ContactPage() {
           <span>✦</span>
         </div>
         <p className="mt-4 text-base leading-relaxed text-[#6b5d4f]">
-          Questions about an invitation, a design, or your RSVP? Reach out —
+          Questions about an invitation, a design, or your RSVP? Reach out -
           we&apos;d love to hear from you.
         </p>
 
@@ -70,7 +70,7 @@ export default function ContactPage() {
           </a>
         </div>
 
-        {/* Message form — opens the visitor's own mail app; no backend */}
+        {/* Message form - opens the visitor's own mail app; no backend */}
         <form
           onSubmit={handleSubmit}
           className="di-card mt-10 p-5 sm:p-6"
@@ -79,7 +79,7 @@ export default function ContactPage() {
             Send us a message
           </h2>
           <p className="mt-1 text-sm text-[#6b5d4f]">
-            This form opens your own email app with the message ready to send —
+            This form opens your own email app with the message ready to send -
             nothing is stored on our side.
           </p>
 

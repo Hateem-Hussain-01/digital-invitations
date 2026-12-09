@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Digital Invitations",
+  title: "Privacy Policy - Digital Invitations",
   description:
     "How Digital Invitations collects, uses, and protects your information.",
 };

@@ -109,7 +109,7 @@ export default function MyInvitationsPage() {
             </p>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">
               You haven&apos;t created an invitation yet. Choose a design and
-              make your first one — it only takes a few minutes.
+              make your first one - it only takes a few minutes.
             </p>
             <Link href="/create" className="di-btn-gold mt-6 inline-block">
               Create your first invitation
