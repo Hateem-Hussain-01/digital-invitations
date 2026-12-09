@@ -483,6 +483,27 @@ body {
   animation-delay: 0.28s;
 }
 
+/* ---- Hero on small screens (below 640px) ----
+   The hero grid is a single column here, so the text must fit the
+   390px viewport (358px content width after the px-4 gutters). Fluid
+   type keeps the eyebrow, heading and subtext inside the viewport
+   instead of running past the right edge; the CTA buttons already
+   stack full-width below sm. Desktop (640px+) is untouched. */
+@media (max-width: 639px) {
+  .di-hero-eyebrow {
+    font-size: clamp(9px, 2.5vw, 11px);
+    letter-spacing: 0.22em;
+  }
+
+  .di-hero-title {
+    font-size: clamp(1.7rem, 8vw, 2.25rem);
+  }
+
+  .di-hero-copy {
+    font-size: clamp(0.9375rem, 4vw, 1rem);
+  }
+}
+
 /* ---- Scroll reveals (IntersectionObserver, JS adds .di-reveal) ----
    Fail-visible by construction: the hidden state exists ONLY when JS adds
    .di-reveal. No JS (or reduced motion) means no class, so the content is

@@ -69,10 +69,10 @@ const FAQS = [
 function MiniPreview({ slug, className }: { slug: string; className?: string }) {
   return (
     <div
-      className={`di-grid-preview pointer-events-none h-[363px] w-[198px] shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(16,16,16,0.18)] ring-1 ring-black/5 ${className ?? ""}`}
+      className={`di-grid-preview pointer-events-none h-[220px] w-[120px] shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(16,16,16,0.18)] ring-1 ring-black/5 sm:h-[363px] sm:w-[198px] ${className ?? ""}`}
       aria-hidden="true"
     >
-      <div className="w-[360px] origin-top-left scale-[0.55]">
+      <div className="w-[360px] origin-top-left scale-[0.333] sm:scale-[0.55]">
         <DesignBySlug slug={slug} />
       </div>
     </div>
@@ -86,12 +86,12 @@ export default function LandingPage() {
       <section className="bg-[#F4EFE6]">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
           {/* Collage of 3 mini design previews */}
-          <div className="di-hero-collage order-2 flex items-start justify-center lg:order-1">
+          <div className="di-hero-collage order-2 flex min-w-0 items-start justify-center lg:order-1">
             <MiniPreview slug="sheesh-mahal" className="di-hero-fan -rotate-3" />
-            <MiniPreview slug="royal-mughal" className="di-hero-fan -ml-10 mt-8 rotate-1" />
-            <MiniPreview slug="gold-envelope" className="di-hero-fan -ml-10 mt-2 rotate-3" />
+            <MiniPreview slug="royal-mughal" className="di-hero-fan -ml-6 mt-5 rotate-1 sm:-ml-10 sm:mt-8" />
+            <MiniPreview slug="gold-envelope" className="di-hero-fan -ml-6 mt-2 rotate-3 sm:-ml-10" />
           </div>
-          <div className="order-1 text-center lg:order-2 lg:text-left">
+          <div className="order-1 min-w-0 text-center lg:order-2 lg:text-left">
             <p className="di-eyebrow di-hero-eyebrow lg:text-left">Wedding &amp; Birthday Invitations</p>
             <h1 className="di-hero-title font-display mt-4 text-4xl leading-tight font-bold tracking-tight text-[#101010] sm:text-5xl md:text-6xl">
               WEDDING INVITATIONS
