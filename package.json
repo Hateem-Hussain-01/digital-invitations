@@ -4,9 +4,9 @@
   "private": true,
   "description": "Digital Invitations & Personalized Digital Gifts — wedding and birthday invitation designs with working RSVP",
   "scripts": {
-    "predev": "node scripts/decode-assets.mjs",
+    "predev": "node scripts/decode-assets.mjs && node scripts/copy-template-css.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/decode-assets.mjs",
+    "prebuild": "node scripts/decode-assets.mjs && node scripts/copy-template-css.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
