@@ -5,7 +5,7 @@ import { eventDateLabel, resolveData, type DesignProps } from "@/data/invite-typ
 import { BrandingFooter, DemoCta, Lines } from "./shared";
 
 const SCENE_COUNT = 6;
-// auto-advance dwell per scene (ms); 0 = wait for tap — same as the export
+// auto-advance dwell per scene (ms); 0 = wait for tap - same as the export
 const DWELL = [5200, 7000, 7600, 7600, 0, 0];
 
 type Attendance = "yes" | "no" | "maybe";
@@ -174,7 +174,7 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
       try {
         data = await res.json();
       } catch {
-        // non-JSON error body — fall back to the status text below
+        // non-JSON error body - fall back to the status text below
       }
       if (!res.ok) {
         throw new Error(
@@ -446,7 +446,7 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
               </p>
               <div className="rule line d3"></div>
               <p className="name-script line d3">{d.fullNames?.[1] ?? n1}</p>
-              <p className="with-line line d4">— with —</p>
+              <p className="with-line line d4">- with -</p>
               <p className="name-script line d4">{d.fullNames?.[0] ?? n0}</p>
               <p className="invite-line line d5">Son of {d.parents?.[0] ?? ""}</p>
             </div>
@@ -600,7 +600,7 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
                   <p className="big">Thank You for Your Response!</p>
                   {submitted.attendance === "no" ? (
                     <p>
-                      Thank you, {submitted.name}. You will be missed —
+                      Thank you, {submitted.name}. You will be missed,
                       <br />
                       thank you for letting us know.
                     </p>
@@ -609,7 +609,7 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
                       Thank you, {submitted.name}! Your response has been
                       received.
                       <br />
-                      We look forward to celebrating with you —{" "}
+                      We look forward to celebrating with you,{" "}
                       {submitted.count} guest(s), {eventDateLabel(ev[0])}.
                     </p>
                   )}

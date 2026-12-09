@@ -30,7 +30,7 @@ export async function generateMetadata({
 }
 
 /**
- * Public invitation page — the invitation itself, with no navbar or
+ * Public invitation page - the invitation itself, with no navbar or
  * footer (it lives outside the (site) route group). Loads exactly the
  * stylesheet its template needs, then renders the template in live mode
  * with the user's own data. RSVP forms inside the designs POST to

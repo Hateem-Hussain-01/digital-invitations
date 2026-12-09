@@ -985,7 +985,7 @@ export function GoldEnvelopeInvitation({ data, mode, rsvpSlug }: DesignProps) {
       </a>
     </div>
     <button className="replay-btn rise" id="replayBtn" onClick={handleReplay}>↺ &nbsp;Replay</button>
-    <p className="credit rise">Made by Melo — Melodiaries.com</p>
+    <p className="credit rise">Made by Melo - Melodiaries.com</p>
       {mode === "live" && <GoldLiveRsvp slug={rsvpSlug} />}
       {mode === "demo" && <DemoCta template={d.template} />}
       <BrandingFooter />

@@ -56,7 +56,7 @@ export default function ScrollReveals() {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Reveal when the element enters the viewport — or when it has
+          // Reveal when the element enters the viewport - or when it has
           // been scrolled PAST (top above the viewport). The second case
           // matters for elements the observer reports as leaving.
           if (

@@ -405,7 +405,7 @@ body {
    property is the same one Tailwind's rotate-* classes set, and the
    --di-fan-to value on each card matches its class (-3deg / 1deg / 3deg),
    so when the animation ends the card rests exactly where the class puts
-   it — no snap. Per-card angles/delays live on .di-hero-collage below. */
+   it - no snap. Per-card angles/delays live on .di-hero-collage below. */
 @keyframes di-hero-fan {
   from {
     opacity: 0;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /**
- * Not-found state for a public invitation — shown when the slug has no
+ * Not-found state for a public invitation - shown when the slug has no
  * invitation. Same cream / serif / gold-divider treatment as the loading
  * state, with a gold back-to-home action.
  */

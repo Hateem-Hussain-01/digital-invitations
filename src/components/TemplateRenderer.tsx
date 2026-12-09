@@ -39,7 +39,7 @@ function GoogleFontsLinks() {
 }
 
 /**
- * Renders ONE invitation template from InviteData — the design component
+ * Renders ONE invitation template from InviteData - the design component
  * only, no CTA and no footer. Shared by TemplateRenderer (which adds the
  * demo CTA + branding footer) and DesignBySlug (used by the design viewer
  * pages, which add their own CTA + footer).
@@ -112,7 +112,7 @@ function designContent(template: string, props: DesignProps): ReactNode {
  *
  * Baraat / Gold Envelope render their own CTA + footer inside their
  * Thank You scene (their CSS is a flex, overflow-hidden 100dvh stage, so
- * chrome after the stage would never be visible) — TemplateRenderer does
+ * chrome after the stage would never be visible) - TemplateRenderer does
  * not append a second copy for them.
  */
 export function TemplateRenderer({ data, mode, rsvpSlug }: DesignProps) {
@@ -129,7 +129,7 @@ export function TemplateRenderer({ data, mode, rsvpSlug }: DesignProps) {
 }
 
 /**
- * Renders ONE gallery design in demo mode, from its sample data — the
+ * Renders ONE gallery design in demo mode, from its sample data - the
  * same demo props the old gallery used. Used by the design viewer pages
  * (/designs/[slug]). Returns null for an unknown slug; the viewer page
  * answers those with notFound(). No CTA or footer here: the viewer page
@@ -147,7 +147,7 @@ export function DesignBySlug({ slug }: { slug: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Design gallery — Basic Invite-style 5-column product catalog        */
+/* Design gallery - Basic Invite-style 5-column product catalog        */
 /* ------------------------------------------------------------------ */
 
 /** The 14 gallery designs: 8 wedding + 6 birthday. Standalone
@@ -188,7 +188,7 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
 
   // On hover the cover opens and the preview slowly scrolls through the
   // whole invitation; on leave it scrolls back to the top and the cover
-  // closes again. The card itself never moves in the layout — only the
+  // closes again. The card itself never moves in the layout - only the
   // content inside the preview frame scrolls.
   useEffect(() => {
     if (!hoverEnabled) return;
@@ -275,12 +275,12 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
             400px wide; scaled to half it fits the card column. The frame
             is exactly the phone's height (660px at half scale), with
             overflow hidden and pointer-events off, so the cover shows but
-            cannot be tapped open here — the link takes the visitor to the
+            cannot be tapped open here - the link takes the visitor to the
             full viewer page instead. The gallery header above the phone
             is hidden in previews (see .di-grid-preview in designs.css).
             Centring: margin auto CANNOT centre a 400px box inside a
             ~230px frame (negative free space resolves the start margin
-            to 0 in Chrome, shifting the phone right and clipping it) —
+            to 0 in Chrome, shifting the phone right and clipping it) -
             so the wrapper is absolutely positioned at left 50% with an
             explicit -200px margin instead. */}
         <div
@@ -335,7 +335,7 @@ export interface DesignGalleryProps {
 /**
  * The designs catalog: filter bar (category pills, colour + sort
  * dropdowns, search), a live result count, and a 5-column product grid
- * of scaled live design previews — 14 design cards only, no promo tiles.
+ * of scaled live design previews - 14 design cards only, no promo tiles.
  * The full interactive designs live on the viewer pages (/designs/[slug])
  * now, not inline in the gallery.
  */
@@ -394,7 +394,7 @@ export function DesignGallery({
     <div className="bg-white">
       <GoogleFontsLinks />
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-        {/* Filter bar — centred, small letterspaced caps. */}
+        {/* Filter bar - centred, small letterspaced caps. */}
         <div className="flex flex-col items-center gap-4">
           <div
             className="flex flex-wrap items-center justify-center gap-2"
@@ -457,7 +457,7 @@ export function DesignGallery({
                 className="rounded-full border border-[#ddd0ba] bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#101010] outline-none focus:border-[#c8993f]"
               >
                 <option value="featured">Featured</option>
-                <option value="name">Name A&ndash;Z</option>
+                <option value="name">Name A-Z</option>
               </select>
             </label>
             {filtersActive && (
@@ -472,7 +472,7 @@ export function DesignGallery({
           </div>
         </div>
 
-        {/* Result count — real numbers, updates with filters/search. */}
+        {/* Result count - real numbers, updates with filters/search. */}
         <p className="mt-8 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a7a68]">
           Showing {visible.length} of {GALLERY_DESIGNS.length} designs
         </p>
