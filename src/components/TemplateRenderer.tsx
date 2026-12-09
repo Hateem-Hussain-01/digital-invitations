@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { SAMPLE_DATA, type DesignProps } from "@/data/invite-types";
 import { INVITATIONS, type InvitationInfo } from "@/data/invitations";
 import { BrandingFooter, DemoCta } from "./shared";
@@ -110,7 +110,7 @@ function designContent(template: string, props: DesignProps): ReactNode {
  * your own? Click here") shows in BOTH modes, at the very end, in normal
  * flow so it never covers design content.
  *
- * Barat / Gold Envelope render their own CTA + footer inside their
+ * Baraat / Gold Envelope render their own CTA + footer inside their
  * Thank You scene (their CSS is a flex, overflow-hidden 100dvh stage, so
  * chrome after the stage would never be visible) — TemplateRenderer does
  * not append a second copy for them.
@@ -200,13 +200,101 @@ function PromoTile({ features }: { features: { title: string; text: string }[] }
 }
 
 function DesignCard({ inv }: { inv: InvitationInfo }) {
+  const articleRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [hoverEnabled, setHoverEnabled] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const scrollRaf = useRef(0);
+  const scrollTimer = useRef<number | null>(null);
+
+  // Hover effects only exist where a real mouse hover exists, and never
+  // when the user prefers reduced motion. Touch devices keep tap-to-open.
+  useEffect(() => {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setHoverEnabled(fine && !reduced);
+  }, []);
+
+  // On hover the cover opens and the preview slowly scrolls through the
+  // whole invitation; on leave it scrolls back to the top and the cover
+  // closes again. The card itself never moves in the layout — only the
+  // content inside the preview frame scrolls.
+  useEffect(() => {
+    if (!hoverEnabled) return;
+    const frame = frameRef.current;
+    if (!frame) return;
+    const scroller = frame.querySelector<HTMLElement>(".scroll, .invite");
+    if (!scroller) return;
+    if (previewOpen) {
+      // Let the cover/veil finish opening before scrolling.
+      scrollTimer.current = window.setTimeout(() => {
+        const max = scroller.scrollHeight - scroller.clientHeight;
+        if (max <= 0) return;
+        const from = scroller.scrollTop;
+        const start = performance.now();
+        const duration = 16000;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          scroller.scrollTop = from + (max - from) * t;
+          if (t < 1) scrollRaf.current = requestAnimationFrame(tick);
+        };
+        scrollRaf.current = requestAnimationFrame(tick);
+      }, 1100);
+    } else if (scroller.scrollTop > 0) {
+      const from = scroller.scrollTop;
+      const start = performance.now();
+      const duration = 800;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        scroller.scrollTop = from * (1 - eased);
+        if (t < 1) scrollRaf.current = requestAnimationFrame(tick);
+      };
+      scrollRaf.current = requestAnimationFrame(tick);
+    }
+    return () => {
+      if (scrollTimer.current !== null) window.clearTimeout(scrollTimer.current);
+      cancelAnimationFrame(scrollRaf.current);
+    };
+  }, [previewOpen, hoverEnabled]);
+
+  const onEnter = () => {
+    if (!hoverEnabled) return;
+    setPreviewOpen(true);
+  };
+  const onLeave = () => {
+    if (!hoverEnabled) return;
+    setPreviewOpen(false);
+    const el = articleRef.current;
+    if (el) el.style.transform = "";
+  };
+  const onMove = (e: ReactMouseEvent) => {
+    if (!hoverEnabled) return;
+    const el = articleRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    // Slight tilt only: at most 3 degrees each way, plus the 4px lift.
+    // Written straight to the DOM (no React state) so moving the mouse
+    // does not re-render the whole design on every pixel.
+    el.style.transform = `perspective(1000px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-4px)`;
+  };
+
   const demo: DesignProps = {
     data: SAMPLE_DATA[inv.slug],
     mode: "demo",
     rsvpSlug: inv.slug,
+    previewHover: previewOpen,
   };
   return (
-    <article className="flex flex-col">
+    <article
+      ref={articleRef}
+      className="di-card-tilt flex flex-col"
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+      onMouseMove={onMove}
+    >
       <Link
         href={viewerHref(inv.slug)}
         className="group block overflow-hidden rounded-2xl border border-[#e8dfcf] bg-white"
@@ -214,18 +302,29 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
       >
         {/* Scaled live preview of the design's cover. The design is
             400px wide; scaled to half it fits the card column. The frame
-            is fixed-height with overflow hidden and pointer-events off,
-            so the cover shows but cannot be tapped open here — the link
-            takes the visitor to the full viewer page instead. */}
+            is exactly the phone's height (660px at half scale), with
+            overflow hidden and pointer-events off, so the cover shows but
+            cannot be tapped open here — the link takes the visitor to the
+            full viewer page instead. The gallery header above the phone
+            is hidden in previews (see .di-grid-preview in designs.css).
+            Centring: margin auto CANNOT centre a 400px box inside a
+            ~230px frame (negative free space resolves the start margin
+            to 0 in Chrome, shifting the phone right and clipping it) —
+            so the wrapper is absolutely positioned at left 50% with an
+            explicit -200px margin instead. */}
         <div
-          className="relative h-[380px] overflow-hidden bg-white"
+          ref={frameRef}
+          className="di-grid-preview relative h-[330px] overflow-hidden bg-white"
           style={{ pointerEvents: "none" }}
           aria-hidden="true"
         >
           <div
             style={{
+              position: "absolute",
+              left: "50%",
+              top: 0,
               width: 400,
-              margin: "0 auto",
+              marginLeft: -200,
               transform: "scale(0.5)",
               transformOrigin: "top center",
             }}

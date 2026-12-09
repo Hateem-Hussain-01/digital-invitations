@@ -390,7 +390,7 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
         className="stage"
         ref={stageRef}
         onClick={onStageClick}
-        aria-label={`Barat invitation for ${n0} and ${n1}`}
+        aria-label={`Baraat invitation for ${n0} and ${n1}`}
       >
         {/* ============ SCENE 1 · COVER ============ */}
         <section className={sceneClass(0)} data-scene="0" aria-label="Cover">
@@ -420,10 +420,10 @@ export function BaratInvitation({ data, mode, rsvpSlug }: DesignProps) {
         </section>
 
         {/* ============ SCENE 2 · THE BARAT ============ */}
-        <section className={sceneClass(1)} data-scene="1" aria-label="The Barat">
+        <section className={sceneClass(1)} data-scene="1" aria-label="The Baraat">
           <img className="scene-bg" src={COUPLE_SCENE} alt="" />
           <div className="barat-head">
-            <h1 className="swap swap-a">The Barat</h1>
+            <h1 className="swap swap-a">The Baraat</h1>
             <p className="swap swap-b">{n0} &amp; {n1}</p>
           </div>
         </section>

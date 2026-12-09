@@ -92,7 +92,7 @@ const FAQS = [
 function MiniPreview({ slug, className }: { slug: string; className?: string }) {
   return (
     <div
-      className={`pointer-events-none h-[363px] w-[198px] shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(16,16,16,0.18)] ring-1 ring-black/5 ${className ?? ""}`}
+      className={`di-grid-preview pointer-events-none h-[363px] w-[198px] shrink-0 overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_rgba(16,16,16,0.18)] ring-1 ring-black/5 ${className ?? ""}`}
       aria-hidden="true"
     >
       <div className="w-[360px] origin-top-left scale-[0.55]">

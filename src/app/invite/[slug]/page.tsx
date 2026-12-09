@@ -46,7 +46,7 @@ export default async function InvitePage({
   if (!invitation) notFound();
 
   const cssHref = cssHrefFor(invitation.template);
-  // Barat ships local woff2 fonts inside barat.css; the other templates
+  // Baraat ships local woff2 fonts inside barat.css; the other templates
   // use Google Fonts (the same set the gallery page loads).
   const needsGoogleFonts = invitation.template !== "barat-red";
 

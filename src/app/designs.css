@@ -754,3 +754,29 @@
         border-radius: 999px; padding: 10px 20px; background: var(--page-card);
       }
       .standalone-links a:hover { border-color: var(--gold); color: var(--gold); }
+
+      /* ---------- Grid / hero cover previews (Basic Invite-style cards) ----------
+         A preview shows the phone mockup ONLY — never the gallery header strip
+         ("DESIGN 01 …") above it, and never the birthday section's top margin.
+         The frame height matches the phone exactly (660px at half scale), so
+         the cover fills the card edge to edge like a clean card image. */
+      .di-grid-preview .design-label { display: none !important; }
+      .di-grid-preview .bday { margin-top: 0 !important; }
+
+      /* ---------- Grid card hover: slight tilt + lift, in-card auto-scroll ----------
+         The card itself NEVER changes size or position on hover: the transform
+         is rotate/translate only (no scale), and only the preview content
+         scrolls inside its fixed frame. No modal, no overlay, no enlargement.
+         Tilt is driven from JS (DesignCard) straight onto the element so
+         moving the mouse does not re-render the design. */
+      .di-card-tilt {
+        transition: transform .35s ease, box-shadow .35s ease;
+        will-change: transform;
+        box-shadow: 0 10px 28px rgba(16,16,16,0);
+      }
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .di-card-tilt:hover { box-shadow: 0 22px 44px rgba(16,16,16,.18); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .di-card-tilt { transition: none; }
+      }

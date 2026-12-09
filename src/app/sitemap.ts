@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
-// TODO: update to the real production domain after deploy.
-const BASE_URL = "https://digital-invitations.vercel.app";
+const BASE_URL = "https://digital-invitations-six.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [

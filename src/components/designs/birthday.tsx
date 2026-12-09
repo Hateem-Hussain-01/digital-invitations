@@ -10,21 +10,22 @@ import {
 } from "@/data/invite-types";
 import { BdayCountdown, BirthdayRsvp, Em, Lines } from "../shared";
 
-export function Bday1({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 1, First Birthday Pastel">
+        <section className="design bday" aria-label="Birthday design 1, First Birthday Pastel">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -68,7 +69,7 @@ export function Bday1({ data, mode, rsvpSlug }: DesignProps) {
                 </svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s first birthday invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s first birthday invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>
@@ -78,21 +79,22 @@ export function Bday1({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Bday2({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 2, Dinosaur Dig">
+        <section className="design bday" aria-label="Birthday design 2, Dinosaur Dig">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -140,7 +142,7 @@ export function Bday2({ data, mode, rsvpSlug }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s dinosaur birthday invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s dinosaur birthday invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>
@@ -150,21 +152,22 @@ export function Bday2({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Bday3({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 3, Trip Around the Sun space theme">
+        <section className="design bday" aria-label="Birthday design 3, Trip Around the Sun space theme">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -211,7 +214,7 @@ export function Bday3({ data, mode, rsvpSlug }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Launch</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s space birthday invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s space birthday invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>
@@ -221,21 +224,22 @@ export function Bday3({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Bday4({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 4, Gold Milestone 50th">
+        <section className="design bday" aria-label="Birthday design 4, Gold Milestone 50th">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -278,7 +282,7 @@ export function Bday4({ data, mode, rsvpSlug }: DesignProps) {
                 <svg width="190" height="26" viewBox="0 0 190 26" aria-hidden="true" style={{marginTop: "12px"}}><g stroke="#d4af37" strokeWidth="1.6"><line x1="0" y1="13" x2="72" y2="13"/><line x1="118" y1="13" x2="190" y2="13"/></g><rect x="88" y="6" width="14" height="14" transform="rotate(45 95 13)" fill="none" stroke="#d4af37" strokeWidth="1.6"/></svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 50th birthday invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 50th birthday invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>
@@ -288,21 +292,22 @@ export function Bday4({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Bday5({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 5, Neon Disco 21st">
+        <section className="design bday" aria-label="Birthday design 5, Neon Disco 21st">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -345,7 +350,7 @@ export function Bday5({ data, mode, rsvpSlug }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 21st birthday invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 21st birthday invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>
@@ -355,21 +360,22 @@ export function Bday5({ data, mode, rsvpSlug }: DesignProps) {
   );
 }
 
-export function Bday6({ data, mode, rsvpSlug }: DesignProps) {
+export function Bday6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
   const ev = d.events;
 
-  const [opened, setOpened] = useState(false);
+  const [manualOpened, setManualOpened] = useState(false);
+  const opened = previewHover === true ? true : manualOpened;
   const inviteRef = useRef<HTMLDivElement>(null);
   const replay = () => {
-    setOpened(false);
+    setManualOpened(false);
     if (inviteRef.current) inviteRef.current.scrollTop = 0;
   };
   return (
 
-        <section className="design" aria-label="Birthday design 6, Berry Sweet Sixteen">
+        <section className="design bday" aria-label="Birthday design 6, Berry Sweet Sixteen">
           <div className="design-label">
             <span className="tag">{d.tag}</span>
             <h2>{d.labelTitle ?? d.title}</h2>
@@ -417,7 +423,7 @@ export function Bday6({ data, mode, rsvpSlug }: DesignProps) {
                 </svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s berry sweet sixteen invitation`} onClick={() => setOpened(true)}></button>
+              <button className="open-btn" type="button" aria-label={`Open ${n0}'s berry sweet sixteen invitation`} onClick={() => setManualOpened(true)}></button>
             </div>
             <div className="notch"></div>
           </div></div>

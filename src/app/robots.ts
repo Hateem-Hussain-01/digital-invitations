@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://digital-invitations.vercel.app/sitemap.xml",
+    sitemap: "https://digital-invitations-six.vercel.app/sitemap.xml",
   };
 }
