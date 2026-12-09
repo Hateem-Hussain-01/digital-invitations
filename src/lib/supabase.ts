@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Server-only Supabase client (service-role key).
- * Bypasses RLS — the rsvp_responses table has RLS enabled with no public
+ * Bypasses RLS - the rsvp_responses table has RLS enabled with no public
  * policies, so only this server client can write. Never import this file
  * from a client component.
  */
