@@ -10,7 +10,7 @@ import {
 } from "@/data/invite-types";
 import { BdayCountdown, BirthdayRsvp, Em, Lines } from "../shared";
 
-export function Bday1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday1({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -47,10 +47,10 @@ export function Bday1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover slide">
               <div className="cover-inner">
@@ -69,7 +69,7 @@ export function Bday1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 </svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s first birthday invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s first birthday invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>
@@ -79,7 +79,7 @@ export function Bday1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   );
 }
 
-export function Bday2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday2({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -116,10 +116,10 @@ export function Bday2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover doors">
               <div className="bdoor left"></div><div className="bdoor right"></div>
@@ -142,7 +142,7 @@ export function Bday2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s dinosaur birthday invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s dinosaur birthday invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>
@@ -152,7 +152,7 @@ export function Bday2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   );
 }
 
-export function Bday3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday3({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -189,10 +189,10 @@ export function Bday3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover slide">
               <span className="star" style={{top: "8%", left: "12%", width: "3px", height: "3px"}}></span><span className="star" style={{top: "14%", left: "82%", width: "4px", height: "4px", animationDelay: ".4s"}}></span><span className="star" style={{top: "26%", left: "64%", width: "2.5px", height: "2.5px", animationDelay: ".9s"}}></span><span className="star" style={{top: "38%", left: "8%", width: "3px", height: "3px", animationDelay: "1.3s"}}></span><span className="star" style={{top: "52%", left: "90%", width: "3px", height: "3px", animationDelay: ".2s"}}></span><span className="star" style={{top: "64%", left: "16%", width: "2.5px", height: "2.5px", animationDelay: "1.7s"}}></span><span className="star" style={{top: "76%", left: "78%", width: "3.5px", height: "3.5px", animationDelay: ".7s"}}></span><span className="star" style={{top: "86%", left: "38%", width: "2.5px", height: "2.5px", animationDelay: "1.1s"}}></span><span className="star" style={{top: "20%", left: "36%", width: "2px", height: "2px", animationDelay: "1.9s"}}></span><span className="star" style={{top: "58%", left: "48%", width: "2px", height: "2px", animationDelay: ".5s"}}></span>
@@ -214,7 +214,7 @@ export function Bday3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Launch</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s space birthday invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s space birthday invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>
@@ -224,7 +224,7 @@ export function Bday3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   );
 }
 
-export function Bday4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday4({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -261,10 +261,10 @@ export function Bday4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover doors">
               <div className="bdoor left"></div><div className="bdoor right"></div>
@@ -282,7 +282,7 @@ export function Bday4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 <svg width="190" height="26" viewBox="0 0 190 26" aria-hidden="true" style={{marginTop: "12px"}}><g stroke="#d4af37" strokeWidth="1.6"><line x1="0" y1="13" x2="72" y2="13"/><line x1="118" y1="13" x2="190" y2="13"/></g><rect x="88" y="6" width="14" height="14" transform="rotate(45 95 13)" fill="none" stroke="#d4af37" strokeWidth="1.6"/></svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 50th birthday invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s 50th birthday invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>
@@ -292,7 +292,7 @@ export function Bday4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   );
 }
 
-export function Bday5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday5({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -329,10 +329,10 @@ export function Bday5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover fade">
               <div className="cover-inner">
@@ -350,7 +350,7 @@ export function Bday5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 <p>{d.coverSub}</p>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s 21st birthday invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s 21st birthday invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>
@@ -360,7 +360,7 @@ export function Bday5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
   );
 }
 
-export function Bday6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Bday6({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -397,10 +397,10 @@ export function Bday6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="venue">
                 <b>{ev[0].venue}</b>
                 <Lines lines={ev[0].address} />
-                <br /><a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>
+                <br />{preview ? <span className="dir-static">Get Directions</span> : <a href={ev[0].mapUrl} target="_blank" rel="noopener">Get Directions</a>}
               </div>
-              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} />
-              <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>
+              <BirthdayRsvp slug={rsvpSlug} defaultCount={d.defaultCount ?? "2 Persons"} preview={preview} />
+              {preview ? <span className="replay">↺ Replay Opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay Opening</button>}
             </div>
             <div className="cover doors">
               <div className="bdoor left"></div><div className="bdoor right"></div>
@@ -423,7 +423,7 @@ export function Bday6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
                 </svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
-              <button className="open-btn" type="button" aria-label={`Open ${n0}'s berry sweet sixteen invitation`} onClick={() => setManualOpened(true)}></button>
+              {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s berry sweet sixteen invitation`} onClick={() => setManualOpened(true)}></button>}
             </div>
             <div className="notch"></div>
           </div></div>

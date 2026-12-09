@@ -96,7 +96,7 @@ export async function postRsvp(
 }
 
 /** Wedding RSVP: name + attendance select. No guest-count field in the export. */
-export function WeddingRsvp({ slug, uid }: { slug: string; uid: string }) {
+export function WeddingRsvp({ slug, uid, preview }: { slug: string; uid: string; preview?: boolean }) {
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [attending, setAttending] = useState("Yes, I\u2019ll be there");
@@ -104,6 +104,13 @@ export function WeddingRsvp({ slug, uid }: { slug: string; uid: string }) {
   const [done, setDone] = useState(false);
   const [guestCount, setGuestCount] = useState(0);
   const [error, setError] = useState("");
+
+  // Grid-preview mode: the design sits inside the card's outer Link,
+  // so render the button as a static lookalike - no nested button, and
+  // the form (inputs/selects/submit) is never rendered here.
+  if (preview) {
+    return <span className="rsvp-btn">RSVP Now</span>;
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -198,7 +205,7 @@ const COUNT_OPTIONS = [
 ];
 
 /** Birthday RSVP: name + attendance + guest-count select (verbatim from the export). */
-export function BirthdayRsvp({ slug, defaultCount }: { slug: string; defaultCount: string }) {
+export function BirthdayRsvp({ slug, defaultCount, preview }: { slug: string; defaultCount: string; preview?: boolean }) {
   const [name, setName] = useState("");
   const [attend, setAttend] = useState("yes");
   const [countLabel, setCountLabel] = useState(defaultCount);
@@ -206,6 +213,34 @@ export function BirthdayRsvp({ slug, defaultCount }: { slug: string; defaultCoun
   const [done, setDone] = useState(false);
   const [guestCount, setGuestCount] = useState(0);
   const [error, setError] = useState("");
+
+  // Grid-preview mode: the design sits inside the card's outer Link, so
+  // the form renders as static lookalike fields (same layout and theme
+  // styling via .field-static / .submit-static in designs.css) - no
+  // nested form, inputs, selects, or submit button.
+  if (preview) {
+    return (
+      <div className="rsvp">
+        <h3>You Are Invited!</h3>
+        <p className="rsvp-sub">We would love to know if you can join us.</p>
+        <div className="rsvp-form">
+          <label>
+            What is your name?
+            <span className="field-static">Your name</span>
+          </label>
+          <label>
+            Will you be attending?
+            <span className="field-static">Yes, I&apos;ll be there</span>
+          </label>
+          <label>
+            How many people will be attending?
+            <span className="field-static">{defaultCount}</span>
+          </label>
+          <span className="submit-static">Send RSVP</span>
+        </div>
+      </div>
+    );
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -358,9 +393,11 @@ export function BrandingFooter() {
         textAlign: "center",
         padding: "30px 16px 42px",
         marginTop: 8,
+        background: "#F4EFE6",
+        borderTop: "1px solid #e3d5b8",
       }}
     >
-      <p style={{ margin: "0 0 12px", fontSize: 14, color: "#6b5d4f" }}>
+      <p style={{ margin: "0 0 12px", fontSize: 14, fontWeight: 600, color: "#3d3226" }}>
         Created with Digital Invitations
       </p>
       <Link
@@ -369,9 +406,9 @@ export function BrandingFooter() {
           display: "inline-block",
           padding: "10px 22px",
           borderRadius: 999,
-          border: "1px solid #c8993f",
-          color: "#8f651f",
-          background: "transparent",
+          border: "1px solid #660101",
+          color: "#F9EECB",
+          background: "#660101",
           textDecoration: "none",
           fontWeight: 600,
           fontSize: 14,

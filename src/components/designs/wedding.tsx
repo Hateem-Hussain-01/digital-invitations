@@ -14,7 +14,32 @@ import {
 } from "@/data/invite-types";
 import { Countdown, Em, Lines, WeddingRsvp } from "../shared";
 
-export function Design1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+/** Cover open affordance (click + keyboard). In grid-preview mode the
+ *  design sits inside the card's outer Link, so the cover renders fully
+ *  inert: no click handler, no keyboard affordance, no button role. */
+function coverOpenProps(
+  preview: boolean | undefined,
+  label: string,
+  open: () => void,
+  openOnKey: (e: KeyboardEvent) => void,
+): {
+  onClick?: () => void;
+  onKeyDown?: (e: KeyboardEvent) => void;
+  role?: "button";
+  tabIndex?: number;
+  "aria-label"?: string;
+} {
+  if (preview) return {};
+  return {
+    onClick: open,
+    onKeyDown: openOnKey,
+    role: "button",
+    tabIndex: 0,
+    "aria-label": label,
+  };
+}
+
+export function Design1({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -91,7 +116,7 @@ export function Design1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec">RSVP</h3>
                   <p className="body-txt">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f1" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f1" preview={preview} />
 
                   <h3 className="sec">A Dua for the Couple</h3>
                   <p className="dua-ar">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
@@ -102,30 +127,36 @@ export function Design1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               </div>
 
               {/* Doors overlay */}
-              <div className="doors" id="doors1" onClick={() => setManualOpened(true)}>
+              <div className="doors" id="doors1" {...(preview ? {} : { onClick: () => setManualOpened(true) })}>
                 <div className="door left"></div>
                 <div className="door right"></div>
                 <div className="door-brand">
                   <p className="b1">{d.designer} · {d.title}</p>
                   <p className="b2">{n0} &amp; {n1}</p>
                 </div>
-                <button className="medallion" id="medallion1" onClick={() => setManualOpened(true)} type="button" aria-label="Open the Sheesh Mahal invitation">
-                  <svg viewBox="0 0 62 62" aria-hidden="true"><g fill="none" stroke="#5e430e" strokeWidth="1.6"><circle cx="31" cy="31" r="27" strokeOpacity=".55"/><circle cx="31" cy="31" r="19"/></g><g fill="#5e430e"><path d="M31 16 L34.5 27.5 L46 31 L34.5 34.5 L31 46 L27.5 34.5 L16 31 L27.5 27.5 Z"/><circle cx="31" cy="31" r="3.2" fill="#fdf3d0"/></g></svg>
-                </button>
+                {preview ? (
+                  <span className="medallion" id="medallion1" aria-hidden="true">
+                    <svg viewBox="0 0 62 62" aria-hidden="true"><g fill="none" stroke="#5e430e" strokeWidth="1.6"><circle cx="31" cy="31" r="27" strokeOpacity=".55"/><circle cx="31" cy="31" r="19"/></g><g fill="#5e430e"><path d="M31 16 L34.5 27.5 L46 31 L34.5 34.5 L31 46 L27.5 34.5 L16 31 L27.5 27.5 Z"/><circle cx="31" cy="31" r="3.2" fill="#fdf3d0"/></g></svg>
+                  </span>
+                ) : (
+                  <button className="medallion" id="medallion1" onClick={() => setManualOpened(true)} type="button" aria-label="Open the Sheesh Mahal invitation">
+                    <svg viewBox="0 0 62 62" aria-hidden="true"><g fill="none" stroke="#5e430e" strokeWidth="1.6"><circle cx="31" cy="31" r="27" strokeOpacity=".55"/><circle cx="31" cy="31" r="19"/></g><g fill="#5e430e"><path d="M31 16 L34.5 27.5 L46 31 L34.5 34.5 L31 46 L27.5 34.5 L16 31 L27.5 27.5 Z"/><circle cx="31" cy="31" r="3.2" fill="#fdf3d0"/></g></svg>
+                  </button>
+                )}
                 <p className="door-hint">Touch the medallion to enter</p>
               </div>
 
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design2({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -232,14 +263,14 @@ export function Design2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec">RSVP</h3>
                   <p style={{fontSize: "17.5px", fontStyle: "italic", color: "#5d4a28", margin: "0"}}>Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f2" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f2" preview={preview} />
 
                   <p className="foot">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Curtains overlay */}
-              <div className="curtains" id="curtains2" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Royal Mughal invitation">
+              <div className="curtains" id="curtains2" {...coverOpenProps(preview, "Open the Royal Mughal invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="curtain left"></div>
                 <div className="curtain right"></div>
                 <div className="curtain-top"></div>
@@ -259,14 +290,14 @@ export function Design2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design3({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -349,14 +380,14 @@ export function Design3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f3" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f3" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: black palace doors */}
-              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Siyah-o-Zar invitation">
+              <div className="open-veil" {...coverOpenProps(preview, "Open the Siyah-o-Zar invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="sz-door left"></div>
                 <div className="sz-door right"></div>
                 <div className="veil-brand">
@@ -370,14 +401,14 @@ export function Design3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design4({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -472,14 +503,14 @@ export function Design4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f4" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f4" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: jasmine garland curtains */}
-              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Motia Raat invitation">
+              <div className="open-veil" {...coverOpenProps(preview, "Open the Motia Raat invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="mr-curtain left"></div>
                 <div className="mr-curtain right"></div>
                 <div className="veil-brand">
@@ -496,14 +527,14 @@ export function Design4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design5({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -586,14 +617,14 @@ export function Design5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f5" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f5" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: brick arch gates */}
-              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Kashi Mahal invitation">
+              <div className="open-veil" {...coverOpenProps(preview, "Open the Kashi Mahal invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="km-gate left"></div>
                 <div className="km-gate right"></div>
                 <div className="veil-brand">
@@ -607,14 +638,14 @@ export function Design5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design6({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -707,14 +738,14 @@ export function Design6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f6" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f6" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: rose-covered panels */}
-              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Gulistan invitation">
+              <div className="open-veil" {...coverOpenProps(preview, "Open the Gulistan invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="gl-panel left"></div>
                 <div className="gl-panel right"></div>
                 <div className="veil-brand">
@@ -733,14 +764,14 @@ export function Design6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design7({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design7({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -829,14 +860,14 @@ export function Design7({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f7" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f7" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: ivory cover that lifts */}
-              <div className="open-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Noor Mahal invitation">
+              <div className="open-veil" {...coverOpenProps(preview, "Open the Noor Mahal invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="nm-cover"></div>
                 <div className="veil-brand">
                   <p className="b1">{d.designer} · {d.title}</p>
@@ -849,14 +880,14 @@ export function Design7({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
 
         
   );
 }
 
-export function Design8({ data, mode, rsvpSlug, previewHover }: DesignProps) {
+export function Design8({ data, mode, rsvpSlug, previewHover, preview }: DesignProps) {
   const d = resolveData(data);
   const n0 = d.names[0] ?? "";
   const n1 = d.names[1] ?? "";
@@ -945,14 +976,14 @@ export function Design8({ data, mode, rsvpSlug, previewHover }: DesignProps) {
 
                   <h3 className="sec-h">RSVP</h3>
                   <p className="rsvp-note">Kindly respond by {d.rsvpDeadline}.</p>
-                  <WeddingRsvp slug={rsvpSlug} uid="f8" />
+                  <WeddingRsvp slug={rsvpSlug} uid="f8" preview={preview} />
 
                   <p className="foot-note">{d.designer} · {d.title}</p>
                 </div>
               </div>
 
               {/* Veil: the great mandala */}
-              <div className="open-veil ws-veil" onClick={() => setManualOpened(true)} onKeyDown={openOnKey} role="button" tabIndex={0} aria-label="Open the Written in the Stars invitation">
+              <div className="open-veil ws-veil" {...coverOpenProps(preview, "Open the Written in the Stars invitation", () => setManualOpened(true), openOnKey)}>
                 <div className="veil-brand">
                   <p className="b1">{d.designer}</p>
                   <p className="b2">{d.title}</p>
@@ -982,7 +1013,7 @@ export function Design8({ data, mode, rsvpSlug, previewHover }: DesignProps) {
               <div className="notch"></div>
             </div>
           </div>
-          <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>
+          {preview ? <span className="replay">↺ Replay opening</span> : <button className="replay" type="button" onClick={replay}>↺ Replay opening</button>}
         </section>
   );
 }

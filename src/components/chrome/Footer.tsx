@@ -103,7 +103,7 @@ export default function Footer() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Your email address"
-                  className="h-10 min-w-0 flex-1 rounded-md border border-[#d8cdb4] bg-white px-3 text-sm text-[#101010] placeholder:text-[#8a8a8a] focus:border-[#A31621] focus:outline-none"
+                  className="h-10 min-w-0 flex-1 rounded-md border border-[#d8cdb4] bg-white px-3 text-sm text-[#101010] placeholder:text-[#6b5d4f] focus:border-[#A31621] focus:outline-none"
                 />
                 <button
                   type="submit"

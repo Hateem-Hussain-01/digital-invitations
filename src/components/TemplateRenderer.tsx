@@ -83,7 +83,7 @@ function designContent(template: string, props: DesignProps): ReactNode {
           </p>
           <h1 className="di-section-title">
             Unknown{" "}
-            <span className="font-script" style={{ color: "#B78829" }}>
+            <span className="font-script" style={{ color: "#6b4a0e" }}>
               invitation
             </span>{" "}
             template
@@ -257,6 +257,11 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
     mode: "demo",
     rsvpSlug: inv.slug,
     previewHover: previewOpen,
+    // Inert preview: the preview sits inside the card's outer Link, so
+    // the design must render no links, buttons, forms, or inputs here
+    // (nested <a> breaks hydration - React #418 - and replays the hero
+    // animation). The full interactive design lives on the viewer page.
+    preview: true,
   };
   return (
     <article
@@ -309,7 +314,7 @@ function DesignCard({ inv }: { inv: InvitationInfo }) {
           {inv.name}
         </Link>
       </h3>
-      <p className="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-[#8a7a68]">
+      <p className="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-[#6b5d4f]">
         {inv.categoryLabel}
       </p>
       <hr className="mx-auto my-3 w-10 border-t border-[#ddd0ba]" />
@@ -445,7 +450,7 @@ export function DesignGallery({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search designs"
                 aria-label="Search designs"
-                className="w-44 rounded-full border border-[#ddd0ba] bg-white px-4 py-2 text-xs font-normal normal-case tracking-normal text-[#101010] outline-none placeholder:text-[#a89a86] focus:border-[#c8993f]"
+                className="w-44 rounded-full border border-[#ddd0ba] bg-white px-4 py-2 text-xs font-normal normal-case tracking-normal text-[#101010] outline-none placeholder:text-[#6b5d4f] focus:border-[#c8993f]"
               />
             </label>
             <label className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b5d4f]">
@@ -473,7 +478,7 @@ export function DesignGallery({
         </div>
 
         {/* Result count - real numbers, updates with filters/search. */}
-        <p className="mt-8 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a7a68]">
+        <p className="mt-8 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b5d4f]">
           Showing {visible.length} of {GALLERY_DESIGNS.length} designs
         </p>
 

@@ -94,7 +94,7 @@ export default function Navbar() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search designs…"
-              className="h-9 w-44 rounded-full border border-[#e0e0e0] bg-white px-3 text-sm text-[#101010] placeholder:text-[#8a8a8a] focus:border-[#A31621] focus:outline-none lg:w-52"
+              className="h-9 w-44 rounded-full border border-[#e0e0e0] bg-white px-3 text-sm text-[#101010] placeholder:text-[#6b5d4f] focus:border-[#A31621] focus:outline-none lg:w-52"
             />
           </form>
 
@@ -161,7 +161,7 @@ export default function Navbar() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search designs…"
-              className="h-10 w-full rounded-full border border-[#e0e0e0] bg-white px-3 text-sm text-[#101010] placeholder:text-[#8a8a8a] focus:border-[#A31621] focus:outline-none"
+              className="h-10 w-full rounded-full border border-[#e0e0e0] bg-white px-3 text-sm text-[#101010] placeholder:text-[#6b5d4f] focus:border-[#A31621] focus:outline-none"
             />
           </form>
           <ul className="flex flex-col gap-1">

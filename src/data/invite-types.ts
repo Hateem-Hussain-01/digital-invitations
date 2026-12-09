@@ -120,6 +120,16 @@ export interface DesignProps {
    *  cover open so the card can auto-scroll through the invitation.
    *  Never set on viewer / live-invite renders. */
   previewHover?: boolean;
+  /** Grid-preview only: when true, the design renders fully inert - no
+   *  links, buttons, forms, or inputs. The grid preview sits inside the
+   *  card's outer Link, so any interactive element nested inside it
+   *  would be invalid HTML (nested <a>) and break hydration (React
+   *  #418: the browser closes the outer anchor while parsing, so the
+   *  client DOM no longer matches the server HTML and React falls back
+   *  to a client re-render, replaying the hero entrance animation).
+   *  Never set on viewer / live-invite renders, where the real links,
+   *  buttons, and RSVP forms must keep working. */
+  preview?: boolean;
 }
 
 export const SAMPLE_DATA: Record<string, InviteData> = {
