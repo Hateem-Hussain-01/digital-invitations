@@ -319,10 +319,11 @@ const CTA_STYLE: CSSProperties = {
   display: "block",
   maxWidth: 400,
   margin: "18px auto",
-  padding: "13px 24px",
+  padding: "12px 28px",
   borderRadius: 999,
-  background: "#b8862e",
-  color: "#fff8ea",
+  background: "linear-gradient(135deg, #e9c979 0%, #c8993f 100%)",
+  color: "#151108",
+  border: "1px solid #c8993f",
   fontWeight: 600,
   fontSize: 16,
   textAlign: "center",
@@ -330,12 +331,14 @@ const CTA_STYLE: CSSProperties = {
   boxShadow: "0 6px 18px rgba(143,101,31,.35)",
 };
 
-/** Demo-mode CTA: "Is design se apna invitation banao". Shown in demo mode
- *  only, below the phone frame / after Thank You — never over the design. */
+/** Demo-mode CTA: "Use This Design". Shown in
+ *  demo mode only, below the phone frame / after Thank You — never over
+ *  the design. Inline styles only: the public invite page loads exactly
+ *  one template stylesheet, so this must not depend on globals.css. */
 export function DemoCta({ template }: { template: string }) {
   return (
     <Link href={`/create?template=${encodeURIComponent(template)}`} style={CTA_STYLE}>
-      Is design se apna invitation banao
+      Use This Design
     </Link>
   );
 }
@@ -357,7 +360,7 @@ export function BrandingFooter() {
         marginTop: 8,
       }}
     >
-      <p style={{ margin: "0 0 12px", fontSize: 14, color: "#8a7a5a" }}>
+      <p style={{ margin: "0 0 12px", fontSize: 14, color: "#6b5d4f" }}>
         Created with Digital Invitations
       </p>
       <Link
@@ -366,7 +369,7 @@ export function BrandingFooter() {
           display: "inline-block",
           padding: "10px 22px",
           borderRadius: 999,
-          border: "1px solid #b8862e",
+          border: "1px solid #c8993f",
           color: "#8f651f",
           background: "transparent",
           textDecoration: "none",

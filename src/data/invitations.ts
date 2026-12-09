@@ -10,22 +10,28 @@ export interface InvitationInfo {
   name: string;
   kind: "wedding" | "birthday" | "standalone";
   maxGuests: number;
+  /** Dominant colour of the design, from the design language. Drives the gallery colour filter. */
+  color: string;
+  /** Gallery category label, e.g. "Wedding Invitations". */
+  categoryLabel: string;
 }
 
 export const INVITATIONS: InvitationInfo[] = [
   // Wedding designs (home gallery, top, in order)
-  { slug: "sheesh-mahal", name: "Sheesh Mahal", kind: "wedding", maxGuests: 6 },
-  { slug: "royal-mughal", name: "Royal Mughal", kind: "wedding", maxGuests: 6 },
-  { slug: "siyah-o-zar", name: "Siyah-o-Zar", kind: "wedding", maxGuests: 6 },
-  { slug: "motia-raat", name: "Motia Raat", kind: "wedding", maxGuests: 6 },
-  { slug: "kashi-mahal", name: "Kashi Mahal", kind: "wedding", maxGuests: 6 },
-  { slug: "gulistan", name: "Gulistan", kind: "wedding", maxGuests: 6 },
-  { slug: "noor-mahal", name: "Noor Mahal", kind: "wedding", maxGuests: 6 },
+  { slug: "sheesh-mahal", name: "Sheesh Mahal", kind: "wedding", maxGuests: 6, color: "Emerald", categoryLabel: "Wedding Invitations" },
+  { slug: "royal-mughal", name: "Royal Mughal", kind: "wedding", maxGuests: 6, color: "Gold", categoryLabel: "Wedding Invitations" },
+  { slug: "siyah-o-zar", name: "Siyah-o-Zar", kind: "wedding", maxGuests: 6, color: "Black", categoryLabel: "Wedding Invitations" },
+  { slug: "motia-raat", name: "Motia Raat", kind: "wedding", maxGuests: 6, color: "Navy", categoryLabel: "Wedding Invitations" },
+  { slug: "kashi-mahal", name: "Kashi Mahal", kind: "wedding", maxGuests: 6, color: "Terracotta", categoryLabel: "Wedding Invitations" },
+  { slug: "gulistan", name: "Gulistan", kind: "wedding", maxGuests: 6, color: "Rose", categoryLabel: "Wedding Invitations" },
+  { slug: "noor-mahal", name: "Noor Mahal", kind: "wedding", maxGuests: 6, color: "Cream", categoryLabel: "Wedding Invitations" },
   {
     slug: "written-in-the-stars",
     name: "Written in the Stars",
     kind: "wedding",
     maxGuests: 6,
+    color: "Emerald",
+    categoryLabel: "Wedding Invitations",
   },
   // Birthday designs (home gallery, "Birthday Invitations", in order)
   {
@@ -33,29 +39,37 @@ export const INVITATIONS: InvitationInfo[] = [
     name: "Pastel First Birthday",
     kind: "birthday",
     maxGuests: 6,
+    color: "Pastel",
+    categoryLabel: "Birthday Invitations",
   },
-  { slug: "dinosaur-dig", name: "Dinosaur Dig", kind: "birthday", maxGuests: 6 },
+  { slug: "dinosaur-dig", name: "Dinosaur Dig", kind: "birthday", maxGuests: 6, color: "Green", categoryLabel: "Birthday Invitations" },
   {
     slug: "trip-around-the-sun",
     name: "Trip Around the Sun",
     kind: "birthday",
     maxGuests: 6,
+    color: "Navy",
+    categoryLabel: "Birthday Invitations",
   },
-  { slug: "gold-milestone", name: "Gold Milestone", kind: "birthday", maxGuests: 6 },
-  { slug: "neon-disco-21st", name: "Neon Disco 21st", kind: "birthday", maxGuests: 6 },
+  { slug: "gold-milestone", name: "Gold Milestone", kind: "birthday", maxGuests: 6, color: "Black", categoryLabel: "Birthday Invitations" },
+  { slug: "neon-disco-21st", name: "Neon Disco 21st", kind: "birthday", maxGuests: 6, color: "Purple", categoryLabel: "Birthday Invitations" },
   {
     slug: "berry-sweet-sixteen",
     name: "Berry Sweet Sixteen",
     kind: "birthday",
     maxGuests: 6,
+    color: "Pink",
+    categoryLabel: "Birthday Invitations",
   },
   // Standalone invitations
-  { slug: "barat-red", name: "The Barat — Umer & Asma", kind: "standalone", maxGuests: 6 },
+  { slug: "barat-red", name: "The Barat — Umer & Asma", kind: "standalone", maxGuests: 6, color: "Red", categoryLabel: "Wedding Invitations" },
   {
     slug: "gold-envelope",
     name: "Zoya & Arham — Gold Envelope",
     kind: "standalone",
     maxGuests: 6,
+    color: "Gold",
+    categoryLabel: "Wedding Invitations",
   },
 ];
 

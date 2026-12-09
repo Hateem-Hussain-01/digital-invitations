@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { eventDateLabel, eventTimeLabel, initials, resolveData, type DesignProps } from "@/data/invite-types";
 import { BrandingFooter, DemoCta, postRsvp } from "./shared";
 import type {
-  CSSProperties,
   MouseEvent as ReactMouseEvent,
   TouchEvent as ReactTouchEvent,
 } from "react";
@@ -55,35 +54,9 @@ function GoldLiveRsvp({ slug }: { slug: string }) {
     setDone(true);
   }
 
-  const box: CSSProperties = {
-    margin: "18px 0",
-    padding: "18px 16px",
-    background: "#fbf1d7",
-    border: "1px solid #c9a227",
-    borderRadius: 12,
-    textAlign: "left",
-  };
-  const label: CSSProperties = {
-    display: "block",
-    fontSize: 14,
-    fontWeight: 600,
-    margin: "0 0 4px",
-    color: "#4a2c14",
-  };
-  const input: CSSProperties = {
-    width: "100%",
-    padding: "10px 12px",
-    marginBottom: 12,
-    border: "1px solid #c9a227",
-    borderRadius: 8,
-    fontSize: 15,
-    background: "#fffdf4",
-    color: "#4a2c14",
-  };
-
   if (done) {
     return (
-      <div style={box}>
+      <div className="di-card" style={{ margin: "18px 0", padding: "18px 16px", textAlign: "left" }}>
         <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#4a2c14" }}>
           Thank You for Your Response!
         </p>
@@ -97,15 +70,16 @@ function GoldLiveRsvp({ slug }: { slug: string }) {
   }
 
   return (
-    <div style={box}>
+    <div className="di-card" style={{ margin: "18px 0", padding: "18px 16px", textAlign: "left" }}>
       <h3 style={{ margin: "0 0 4px", fontSize: 20, color: "#4a2c14" }}>RSVP</h3>
       <p style={{ margin: "0 0 14px", fontSize: 14, color: "#6d4c2a" }}>
         We would love to know if you can join us.
       </p>
       <form onSubmit={submit}>
-        <label style={label} htmlFor="gold-rsvp-name">What is your name?</label>
+        <label className="di-label" htmlFor="gold-rsvp-name">What is your name?</label>
         <input
-          style={input}
+          className="di-input"
+          style={{ marginBottom: 12 }}
           id="gold-rsvp-name"
           type="text"
           required
@@ -113,9 +87,10 @@ function GoldLiveRsvp({ slug }: { slug: string }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <label style={label} htmlFor="gold-rsvp-attend">Will you be attending?</label>
+        <label className="di-label" htmlFor="gold-rsvp-attend">Will you be attending?</label>
         <select
-          style={input}
+          className="di-input"
+          style={{ marginBottom: 12 }}
           id="gold-rsvp-attend"
           value={attend}
           onChange={(e) => setAttend(e.target.value)}
@@ -124,9 +99,10 @@ function GoldLiveRsvp({ slug }: { slug: string }) {
           <option value="no">Sorry, I can&apos;t attend</option>
           <option value="maybe">Maybe</option>
         </select>
-        <label style={label} htmlFor="gold-rsvp-count">How many people will be attending?</label>
+        <label className="di-label" htmlFor="gold-rsvp-count">How many people will be attending?</label>
         <select
-          style={input}
+          className="di-input"
+          style={{ marginBottom: 12 }}
           id="gold-rsvp-count"
           value={count}
           onChange={(e) => setCount(e.target.value)}
@@ -143,23 +119,15 @@ function GoldLiveRsvp({ slug }: { slug: string }) {
             {error}
           </p>
         )}
-        <button
-          type="submit"
-          disabled={sending}
-          style={{
-            width: "100%",
-            padding: "12px",
-            border: "none",
-            borderRadius: 999,
-            background: "#a31621",
-            color: "#fdf6e0",
-            fontWeight: 700,
-            fontSize: 15,
-            cursor: "pointer",
-          }}
-        >
-          {sending ? "Sending…" : "Send RSVP"}
-        </button>
+        <div style={{ textAlign: "center" }}>
+          <button
+            type="submit"
+            disabled={sending}
+            className="di-btn-gold"
+          >
+            {sending ? "Sending…" : "Send RSVP"}
+          </button>
+        </div>
       </form>
     </div>
   );
