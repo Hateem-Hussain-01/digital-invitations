@@ -62,10 +62,10 @@ export const INVITATIONS: InvitationInfo[] = [
     categoryLabel: "Birthday Invitations",
   },
   // Standalone invitations
-  { slug: "barat-red", name: "The Baraat — Umer & Asma", kind: "standalone", maxGuests: 6, color: "Red", categoryLabel: "Wedding Invitations" },
+  { slug: "barat-red", name: "The Baraat - Umer & Asma", kind: "standalone", maxGuests: 6, color: "Red", categoryLabel: "Wedding Invitations" },
   {
     slug: "gold-envelope",
-    name: "Zoya & Arham — Gold Envelope",
+    name: "Zoya & Arham - Gold Envelope",
     kind: "standalone",
     maxGuests: 6,
     color: "Gold",

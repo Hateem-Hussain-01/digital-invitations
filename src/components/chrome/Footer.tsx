@@ -36,7 +36,7 @@ export default function Footer() {
         await res.json().catch(() => ({}));
       if (res.ok && data.subscribed) {
         setStatus("done");
-        setMessage("You're on the list — we'll share new designs with you.");
+        setMessage("You're on the list - we'll share new designs with you.");
         setEmail("");
       } else {
         setStatus("error");

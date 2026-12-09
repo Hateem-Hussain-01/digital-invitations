@@ -51,10 +51,10 @@ export function BdayCountdown({ target }: { target: string }) {
   const { d, h, m, s } = useCountdown(target);
   return (
     <div className="cd">
-      <div><b>{d === null ? "\u2013" : String(d)}</b><span>Days</span></div>
-      <div><b>{h === null ? "\u2013" : pad2(h)}</b><span>Hours</span></div>
-      <div><b>{m === null ? "\u2013" : pad2(m)}</b><span>Mins</span></div>
-      <div><b>{s === null ? "\u2013" : pad2(s)}</b><span>Secs</span></div>
+      <div><b>{d === null ? "-" : String(d)}</b><span>Days</span></div>
+      <div><b>{h === null ? "-" : pad2(h)}</b><span>Hours</span></div>
+      <div><b>{m === null ? "-" : pad2(m)}</b><span>Mins</span></div>
+      <div><b>{s === null ? "-" : pad2(s)}</b><span>Secs</span></div>
     </div>
   );
 }
@@ -332,7 +332,7 @@ const CTA_STYLE: CSSProperties = {
 };
 
 /** Demo-mode CTA: "Use This Design". Shown in
- *  demo mode only, below the phone frame / after Thank You — never over
+ *  demo mode only, below the phone frame / after Thank You - never over
  *  the design. Inline styles only: the public invite page loads exactly
  *  one template stylesheet, so this must not depend on globals.css. */
 export function DemoCta({ template }: { template: string }) {
@@ -344,7 +344,7 @@ export function DemoCta({ template }: { template: string }) {
 }
 
 /**
- * FREE BRANDING — on EVERY public invitation, demo AND live mode.
+ * FREE BRANDING - on EVERY public invitation, demo AND live mode.
  * Exact text: "Created with Digital Invitations" (never ".com") + button
  * "Want to create your own? Click here" -> /create. Rendered at the very
  * end of the invitation, in normal flow, so it never covers design content.

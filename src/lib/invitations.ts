@@ -171,7 +171,7 @@ export function validateInviteInput(
   const value: NormalizedInput = { template, kind, names, events };
   if (slug) value.slug = slug;
   // Person fields. When a live invitation omits them, resolveData() falls
-  // back to the template sample — which would print someone else's full
+  // back to the template sample - which would print someone else's full
   // names / parents on a real invitation. So they are defaulted here:
   // fullNames defaults to the user's own names, parents defaults to []
   // (suppresses the sample parents; the design then shows a blank line
@@ -256,7 +256,7 @@ export function validateInviteInput(
   return { ok: true, value };
 }
 
-/** Title shown in the owner's list — derived from names, never invented. */
+/** Title shown in the owner's list - derived from names, never invented. */
 export function deriveTitle(names: string[]): string {
   return names.join(" & ");
 }
@@ -266,7 +266,7 @@ const RSVP_MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-/** "27 July 2027" — the RSVP deadline, 14 days before the given date. */
+/** "27 July 2027" - the RSVP deadline, 14 days before the given date. */
 function rsvpDeadlineFor(isoDate: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate);
   if (!m) return "";
@@ -288,7 +288,7 @@ function toPublicInvitation(row: {
   };
 }
 
-/** Public read — returns the invitation or null. Never exposes owner_id. */
+/** Public read - returns the invitation or null. Never exposes owner_id. */
 export async function getInvitationBySlug(
   slug: string,
 ): Promise<PublicInvitation | null> {
@@ -413,7 +413,7 @@ export type UpdateResult =
 /**
  * Updates an invitation's data. Ownership is checked server-side:
  * the stored owner_id must equal ownerId, otherwise 403.
- * The URL slug is authoritative — any slug inside `input` is ignored.
+ * The URL slug is authoritative - any slug inside `input` is ignored.
  */
 export async function updateInvitation(
   slug: string,

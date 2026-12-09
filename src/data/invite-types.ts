@@ -1,8 +1,8 @@
-// Parameterized invitation data — Worker A (templates).
+// Parameterized invitation data - Worker A (templates).
 // Every sample string below was copied verbatim from the v1 pages
 // (src/app/(home)/page.tsx, src/app/barat/page.tsx,
 // src/app/gold-envelope/page.tsx). Nothing here is invented: placeholders
-// the originals shipped with (e.g. "Venue — to be confirmed",
+// the originals shipped with (e.g. "Venue - to be confirmed",
 // "0300 0000000", "zoya.arham@…") are kept exactly as-is.
 // Live invitations supply their own values; any field a live invitation
 // omits falls back to its template's SAMPLE_DATA entry (see resolveData),
@@ -137,7 +137,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 01",
     source: "Source: Video 1 · Deep emerald & gold Mughal doors",
     message:
-      "With hearts full of gratitude, we write to share our happiest news. What was written in the stars has found its day — and no celebration of ours is complete without you beside us. Please accept this invitation as a token of our love, and honour us with your presence.",
+      "With hearts full of gratitude, we write to share our happiest news. What was written in the stars has found its day - and no celebration of ours is complete without you beside us. Please accept this invitation as a token of our love, and honour us with your presence.",
     messageEm: "written in the stars",
     countdownTarget: "2026-12-18T18:00:00",
     rsvpDeadline: "1 December 2026",
@@ -225,7 +225,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 03",
     source: "Source: Video 1 · Black & gold palace hall",
     message:
-      "Beneath a ceiling of a thousand lights, two families become one. We have kept a seat of honour for you in our hall of gold — come, and let the night shine brighter for your being there.",
+      "Beneath a ceiling of a thousand lights, two families become one. We have kept a seat of honour for you in our hall of gold - come, and let the night shine brighter for your being there.",
     messageEm: "come, and let the night shine brighter",
     countdownTarget: "2026-12-26T20:00:00",
     rsvpDeadline: "10 December 2026",
@@ -269,7 +269,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 04",
     source: "Source: Video 1 · Midnight-blue moonlit pavilion & pool",
     message:
-      "On a night perfumed with jasmine, under a full and patient moon, we begin our forever. Walk with us to the water’s edge — your presence is the light we wish upon this evening.",
+      "On a night perfumed with jasmine, under a full and patient moon, we begin our forever. Walk with us to the water’s edge - your presence is the light we wish upon this evening.",
     messageEm: "Walk with us to the water’s edge",
     countdownTarget: "2027-01-09T19:30:00",
     rsvpDeadline: "20 December 2026",
@@ -357,7 +357,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 06",
     source: "Source: Video 1 · White marble dome covered in pink roses",
     message:
-      "In a garden where roses climb white marble, we will promise each other forever. Every petal on this arch is a prayer — come and add yours, and share the sweetest day of our lives.",
+      "In a garden where roses climb white marble, we will promise each other forever. Every petal on this arch is a prayer - come and add yours, and share the sweetest day of our lives.",
     messageEm: "Every petal on this arch is a prayer",
     countdownTarget: "2027-02-06T19:30:00",
     rsvpDeadline: "20 January 2027",
@@ -400,7 +400,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 07",
     source: "Source: Video 1 · Cream & maroon card with lanterns and the Taj Mahal",
     message:
-      "By lantern-light and with the blessings of our elders, we invite you to witness a love written with patience and prayer. Your presence will complete our joy — please honour us by joining the celebration.",
+      "By lantern-light and with the blessings of our elders, we invite you to witness a love written with patience and prayer. Your presence will complete our joy - please honour us by joining the celebration.",
     messageEm: "Your presence will complete our joy",
     countdownTarget: "2027-03-12T18:00:00",
     rsvpDeadline: "25 February 2027",
@@ -444,7 +444,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     designNo: "Design 08",
     source: "Source: Video 1 · Emerald & gold celestial mandala",
     message:
-      "Long before we met, the heavens had already written this day. Every star in the mandala above is a witness — and now we ask you to be one too. Come and celebrate what was always meant to be.",
+      "Long before we met, the heavens had already written this day. Every star in the mandala above is a witness - and now we ask you to be one too. Come and celebrate what was always meant to be.",
     messageEm: "and now we ask you to be one too.",
     countdownTarget: "2026-12-12T19:00:00",
     rsvpDeadline: "28 November 2026",
@@ -482,7 +482,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     template: "pastel-first-birthday",
     kind: "birthday",
     title: "Pastel First Birthday",
-    labelTitle: "First Birthday — Pastel",
+    labelTitle: "First Birthday - Pastel",
     tag: "Best-seller · Milestone",
     bestFor:
       "Best for: 1st birthdays · soft sage, dusty rose, ivory & gentle gold",
@@ -518,11 +518,11 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     title: "Dinosaur Dig",
     tag: "Top Kids Theme",
     bestFor:
-      "Best for: ages 3–7 · jungle green, earthy brown & playful orange",
+      "Best for: ages 3-7 · jungle green, earthy brown & playful orange",
     names: ["Zayan"],
     age: 5,
     kicker: "A Dino-Mite Party",
-    sub: "is turning 5 — stomp on over!",
+    sub: "is turning 5 - stomp on over!",
     message:
       "Grab your explorer hats! Fossil dig pit, dino egg hunt, volcano cake and a roaring good time for all our little palaeontologists.",
     countdownTitle: "The Countdown Roars On",
@@ -535,7 +535,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
       {
         name: "Birthday",
         date: "2027-03-20",
-        time: "3:00 PM – 6:00 PM",
+        time: "3:00 PM - 6:00 PM",
         time24: "15:00",
         dateLabel: "Saturday, 20 March 2027",
         venue: "Jurassic Play Arena",
@@ -551,7 +551,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     kind: "birthday",
     title: "Trip Around the Sun",
     tag: "Trending · Space",
-    bestFor: "Best for: ages 5–10 · deep navy, silver & neon green",
+    bestFor: "Best for: ages 5-10 · deep navy, silver & neon green",
     names: ["Ibrahim"],
     age: 7,
     kicker: "Mission: Birthday",
@@ -622,7 +622,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     names: ["Maha"],
     age: 21,
     kicker: "Finally Legal · Finally Twenty-One",
-    sub: "Turns 21 — let's glow all night",
+    sub: "Turns 21 - let's glow all night",
     message:
       "Disco ball, neon lights and all the throwback hits. Mocktail bar, glow sticks at the door and a dance floor that doesn't quit.",
     countdownTitle: "Countdown to the Party",
@@ -681,7 +681,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     slug: "barat-red",
     template: "barat-red",
     kind: "wedding",
-    title: "The Baraat — Umer & Asma",
+    title: "The Baraat - Umer & Asma",
     names: ["Umer", "Asma"],
     fullNames: ["Umer Afzal", "Asma Amir"],
     hostName: "Mr. & Mrs. Amir Khan",
@@ -705,7 +705,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
     slug: "gold-envelope",
     template: "gold-envelope",
     kind: "wedding",
-    title: "Zoya & Arham — Gold Envelope",
+    title: "Zoya & Arham - Gold Envelope",
     names: ["Zoya", "Arham"],
     contactLines: [
       { label: "Zoya's family", value: "0300 0000000" },
@@ -753,7 +753,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
         time: "7:00 PM",
         time24: "19:00",
         dateLabel: "15 March 2027",
-        venue: "Venue — to be confirmed",
+        venue: "Venue - to be confirmed",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Lahore",
       },
       {
@@ -762,7 +762,7 @@ export const SAMPLE_DATA: Record<string, InviteData> = {
         time: "6:00 PM",
         time24: "18:00",
         dateLabel: "17 March 2027",
-        venue: "Venue — to be confirmed",
+        venue: "Venue - to be confirmed",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=Lahore",
       },
     ],
@@ -823,7 +823,7 @@ export function formatDateLabel(iso?: string): string {
   return `${WEEKDAYS[dt.getDay()]} · ${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
 }
 
-/** { weekday: "Friday", day: 12, month: "March", year: 2027 } — for the
+/** { weekday: "Friday", day: 12, month: "March", year: 2027 } - for the
  *  Noor Mahal dateline ("Friday <b>12</b> March · 2027"). */
 export function datelineParts(iso?: string): {
   weekday: string;
@@ -874,7 +874,7 @@ export function countdownTargetFor(d: InviteData): string {
 
 /**
  * Merge live data over its template's SAMPLE_DATA entry. Every field the
- * live invitation omits falls back to the sample — never to invented text.
+ * live invitation omits falls back to the sample - never to invented text.
  * Events merge per index so a live event that only overrides e.g. the
  * venue keeps the sample's date/time labels.
  */

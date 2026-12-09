@@ -32,7 +32,7 @@ export function Design1({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 1, Sheesh Mahal by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -149,7 +149,7 @@ export function Design2({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 2, Royal Mughal by Ghazia Creatives">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -290,7 +290,7 @@ export function Design3({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 3, Siyah-o-Zar by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -401,7 +401,7 @@ export function Design4({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 4, Motia Raat by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -527,7 +527,7 @@ export function Design5({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 5, Kashi Mahal by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -638,7 +638,7 @@ export function Design6({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 6, Gulistan by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -765,7 +765,7 @@ export function Design7({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 7, Noor Mahal by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
@@ -880,7 +880,7 @@ export function Design8({ data, mode, rsvpSlug, previewHover }: DesignProps) {
         <section className="design" aria-label="Design 8, Written in the Stars by Aqd Invites">
           <div className="design-label">
             <p className="no">{d.designNo}</p>
-            <h2>{d.designer} — “{d.title}”</h2>
+            <h2>{d.designer} - “{d.title}”</h2>
             <p>{d.source}</p>
           </div>
 
