@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Digital Invitations",
+  title: "Terms of Service - Digital Invitations",
   description: "The terms for using Digital Invitations.",
 };
 
@@ -34,7 +34,7 @@ export default function TermsPage() {
               Your content
             </h2>
             <p className="mt-2">
-              You own the content you enter — the names, dates, messages and
+              You own the content you enter - the names, dates, messages and
               photos on your invitations. By creating an invitation, you
               confirm that you have the right to use the content you add.
             </p>

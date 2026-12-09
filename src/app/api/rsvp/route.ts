@@ -28,7 +28,7 @@ function error(message: string, status = 400) {
 }
 
 /**
- * POST /api/rsvp — saves (or updates) one guest's RSVP.
+ * POST /api/rsvp - saves (or updates) one guest's RSVP.
  * Body: { invitation_slug, guest_name, attendance, guest_count?, is_family?, message? }
  * - attendance: "yes" | "no" | "maybe" (display strings accepted too)
  * - guest_count: 0..invitation allowance (6 in v1). 0 when not attending.
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
   // --- server-side validation (never trust the browser) ---
   // A slug may be a static demo invitation (registry) OR a user-created
   // invitation in the invitations table. Both allow up to 6 guests.
-  // Unknown slug (neither) is still a 400. RSVP stays public — no auth.
+  // Unknown slug (neither) is still a 400. RSVP stays public - no auth.
   let invitationSlug: string | undefined;
   let maxGuests: number | undefined;
   const staticInvitation =

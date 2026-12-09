@@ -13,7 +13,7 @@ function error(message: string, status = 400) {
 }
 
 /**
- * GET /api/invitations/[slug] — PUBLIC read.
+ * GET /api/invitations/[slug] - PUBLIC read.
  * Returns { slug, template, kind, data }. No owner info, no token.
  * 404 for an unknown slug.
  */
@@ -28,9 +28,9 @@ export async function GET(
 }
 
 /**
- * PATCH /api/invitations/[slug] — edit. LOGIN + OWNERSHIP REQUIRED.
+ * PATCH /api/invitations/[slug] - edit. LOGIN + OWNERSHIP REQUIRED.
  * Header: Authorization: Bearer <supabase access token>
- * Body: { data } — the full invitation payload, validated like create
+ * Body: { data } - the full invitation payload, validated like create
  * (template, kind, names, events, …). No manage token.
  * 401 when not logged in, 404 for an unknown slug, 403 when the invitation
  * belongs to someone else.

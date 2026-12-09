@@ -14,11 +14,11 @@ function error(message: string, status = 400) {
 }
 
 /**
- * POST /api/invitations — creates a user invitation. LOGIN REQUIRED.
+ * POST /api/invitations - creates a user invitation. LOGIN REQUIRED.
  * Header: Authorization: Bearer <supabase access token>
  * Body: { template, kind, names, age?, message?, events, contact?, hostName?, slug? }
  * Returns { ok: true, slug, inviteUrl: `/invite/${slug}` }.
- * No manage token exists anywhere — ownership is owner_id = user.id.
+ * No manage token exists anywhere - ownership is owner_id = user.id.
  */
 export async function POST(req: Request) {
   const user = await getAuthUser(req);
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
 }
 
 /**
- * GET /api/invitations — the logged-in user's own invitations, newest first.
+ * GET /api/invitations - the logged-in user's own invitations, newest first.
  * Header: Authorization: Bearer <supabase access token>
  * Returns { ok: true, invitations: [{ slug, template, kind, title, created_at }] }.
  */

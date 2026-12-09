@@ -10,7 +10,7 @@ function error(message: string, status = 400) {
 }
 
 /**
- * POST /api/newsletter — subscribes an email address to the newsletter.
+ * POST /api/newsletter - subscribes an email address to the newsletter.
  * No auth required.
  * Body: { email }
  * Returns { subscribed: true }. A duplicate email is treated as success.

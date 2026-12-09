@@ -75,7 +75,7 @@
       .caps { font-family: "Marcellus", serif; letter-spacing: .26em; text-transform: uppercase; }
 
       /* =========================================================
-         DESIGN 1 — SHEESH MAHAL (emerald + gold)
+         DESIGN 1 - SHEESH MAHAL (emerald + gold)
          ========================================================= */
       .d1 { --ink: #0a3527; --ink2: #06231a; --gold1: #e9c979; --gold2: #b98a2f; --cream: #f3e9cf; }
       .d1 .screen { background: radial-gradient(120% 60% at 50% 0%, #0e4a35 0%, var(--ink) 55%, var(--ink2) 100%); }
@@ -158,7 +158,7 @@
       .opened .doors { pointer-events: none; }
 
       /* =========================================================
-         DESIGN 2 — ROYAL MUGHAL (cream + gold)
+         DESIGN 2 - ROYAL MUGHAL (cream + gold)
          ========================================================= */
       .d2 { --gold1: #b8862e; --gold2: #8f651f; --ink: #4a3a22; --soft: #7a6743; }
       .d2 .screen { background: linear-gradient(180deg, #fbf3dd 0%, #f6ead0 55%, #f1e2c2 100%); }
@@ -235,7 +235,7 @@
       .opened .curtains { pointer-events: none; }
 
       /* =========================================================
-         SHARED PIECES FOR DESIGNS 3–8
+         SHARED PIECES FOR DESIGNS 3-8
          ========================================================= */
       .sec-h { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 33px; margin: 28px 0 12px; }
       .letter-txt { font-size: 17.5px; line-height: 1.65; margin: 0 auto; max-width: 292px; }
@@ -256,7 +256,7 @@
       .opened .open-veil { pointer-events: none; }
 
       /* =========================================================
-         DESIGN 3 — SIYAH-O-ZAR (black + gold palace hall)
+         DESIGN 3 - SIYAH-O-ZAR (black + gold palace hall)
          ========================================================= */
       .d3 { --gold1: #e6c878; --gold2: #b98a2f; }
       .d3 .screen { background: radial-gradient(130% 55% at 50% 0%, #2b2008 0%, #14100a 52%, #070503 100%); }
@@ -300,7 +300,7 @@
       .d3 .veil-hint { color: #f0d896; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
 
       /* =========================================================
-         DESIGN 4 — MOTIA RAAT (midnight blue, moon & pool)
+         DESIGN 4 - MOTIA RAAT (midnight blue, moon & pool)
          ========================================================= */
       .d4 { --gold1: #e8c87e; }
       .d4 .screen { background: linear-gradient(180deg, #081a38 0%, #0a2447 46%, #071426 100%); }
@@ -343,7 +343,7 @@
       .d4 .veil-hint { color: #eef3fb; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
 
       /* =========================================================
-         DESIGN 5 — KASHI MAHAL (terracotta + blue tile)
+         DESIGN 5 - KASHI MAHAL (terracotta + blue tile)
          ========================================================= */
       .d5 { --terra: #b4552d; --terra-d: #8f3f1f; --blue: #46617e; --blue-d: #33465e; }
       .d5 .screen { background: linear-gradient(180deg, #faf1de 0%, #f6ead2 60%, #f1dfc2 100%); }
@@ -391,7 +391,7 @@
       .d5 .veil-hint { color: #fff3e0; text-shadow: 0 2px 10px rgba(90,40,10,.8); }
 
       /* =========================================================
-         DESIGN 6 — GULISTAN (white marble + pink roses)
+         DESIGN 6 - GULISTAN (white marble + pink roses)
          ========================================================= */
       .d6 { --rose: #c05c74; --rose-d: #9c4258; --sage: #7d8f5f; }
       .d6 .screen { background: linear-gradient(180deg, #fffdfb 0%, #fdf3ee 55%, #f9e9e2 100%); }
@@ -430,7 +430,7 @@
       .d6 .veil-hint { color: var(--rose-d); }
 
       /* =========================================================
-         DESIGN 7 — NOOR MAHAL (cream + maroon, Taj Mahal)
+         DESIGN 7 - NOOR MAHAL (cream + maroon, Taj Mahal)
          ========================================================= */
       .d7 { --maroon: #7c2231; --maroon-d: #5e1622; --gold1: #b8862e; }
       .d7 .screen { background: linear-gradient(180deg, #fdf8ec 0%, #faf1dc 60%, #f5e9cd 100%); }
@@ -475,7 +475,7 @@
       .d7 .veil-hint { color: var(--maroon); bottom: 13%; }
 
       /* =========================================================
-         DESIGN 8 — WRITTEN IN THE STARS (emerald mandala)
+         DESIGN 8 - WRITTEN IN THE STARS (emerald mandala)
          ========================================================= */
       .d8 { --gold1: #e9c979; --gold2: #b98a2f; --cream: #f3e9cf; }
       .d8 .screen { background: radial-gradient(120% 60% at 50% 0%, #0e4a35 0%, #0a3527 55%, #06231a 100%); }
@@ -545,7 +545,7 @@
       .section-head p { font-size: 19px; line-height: 1.55; color: var(--page-soft); margin: 0; }
 
       /* =========================================================
-         BIRTHDAY DESIGNS 9–14 (scoped under .bday)
+         BIRTHDAY DESIGNS 9-14 (scoped under .bday)
          ========================================================= */
       .bday { --b-accent: #b3541e; margin-top: 40px; }
       @media (prefers-color-scheme: dark) { .bday { --b-accent: #e08a4c; } }
@@ -756,7 +756,7 @@
       .standalone-links a:hover { border-color: var(--gold); color: var(--gold); }
 
       /* ---------- Grid / hero cover previews (Basic Invite-style cards) ----------
-         A preview shows the phone mockup ONLY — never the gallery header strip
+         A preview shows the phone mockup ONLY - never the gallery header strip
          ("DESIGN 01 …") above it, and never the birthday section's top margin.
          The frame height matches the phone exactly (660px at half scale), so
          the cover fills the card edge to edge like a clean card image. */

@@ -41,11 +41,11 @@ export default function SignupPage() {
         return;
       }
       if (data.session) {
-        // Email confirmation is off — we are signed in already.
+        // Email confirmation is off - we are signed in already.
         window.location.href = "/create";
         return;
       }
-      // Email confirmation is on — do NOT fake a login.
+      // Email confirmation is on - do NOT fake a login.
       setNotice(
         "We've sent a confirmation link to your email. Please check your inbox to activate your account.",
       );
