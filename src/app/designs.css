@@ -7,6 +7,9 @@
         --page-card: #fffdf8;
         --page-line: #ddd0ba;
         --gold: #b98a2f;
+        /* --gold-text is for small gold TEXT only: --gold (3.1:1 on white)
+           is too pale for 11px labels; deep bronze reads 7.0:1 on cream. */
+        --gold-text: #6b4a0e;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -16,6 +19,7 @@
           --page-card: #221a13;
           --page-line: #3d2f21;
           --gold: #d4a94e;
+          --gold-text: #d4a94e;
         }
       }
       html, body { margin: 0; padding: 0; }
@@ -44,7 +48,7 @@
       @media (min-width: 900px) { .designs { grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; } }
       .design { width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: center; }
       .design-label { text-align: center; margin-bottom: 16px; padding: 0 6px; }
-      .design-label .no { font-family: "Marcellus", serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+      .design-label .no { font-family: "Marcellus", serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 6px; }
       .design-label h2 { font-family: "Marcellus", serif; font-weight: 400; font-size: 24px; margin: 0 0 4px; }
       .design-label p { margin: 0; font-size: 16.5px; color: var(--page-soft); font-style: italic; }
       .replay {
@@ -597,16 +601,18 @@
       .bday .cd span { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
       .bday .venue { text-align: center; margin-top: 22px; font-size: 14px; }
       .bday .venue b { display: block; font-size: 15.5px; margin-bottom: 2px; }
-      .bday .venue a { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; text-decoration: none; min-height: 44px; line-height: 24px; }
+      .bday .venue a, .bday .venue .dir-static { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 13.5px; padding: 10px 18px; border-radius: 999px; text-decoration: none; min-height: 44px; line-height: 24px; }
 
       /* Birthday RSVP */
       .bday .rsvp { margin-top: 26px; border-radius: 16px; padding: 18px 16px 16px; }
       .bday .rsvp h3 { margin: 0; text-align: center; font-size: 19px; }
       .bday .rsvp .rsvp-sub { text-align: center; font-size: 13px; margin: 4px 0 14px; }
       .bday .rsvp label { display: block; font-size: 12.5px; font-weight: 700; margin: 12px 0 5px; }
-      .bday .rsvp input[type="text"], .bday .rsvp select { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid; background: transparent; color: inherit; min-height: 44px; }
+      .bday .rsvp input[type="text"], .bday .rsvp select, .bday .rsvp .field-static { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid; background: transparent; color: inherit; min-height: 44px; }
       .bday .rsvp-form { display: block; max-width: none; margin: 0; text-align: left; }
-      .bday .rsvp button[type="submit"] { width: 100%; margin-top: 16px; border: 0; border-radius: 999px; padding: 13px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 48px; }
+      .bday .rsvp button[type="submit"], .bday .rsvp .submit-static { width: 100%; margin-top: 16px; border: 0; border-radius: 999px; padding: 13px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 48px; }
+      .bday .rsvp .field-static { display: block; text-align: left; }
+      .bday .rsvp .submit-static { display: block; text-align: center; }
       .bday .rsvp-done { display: none; text-align: center; padding: 10px 4px 4px; }
       .bday .rsvp-done .big { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
       .bday .rsvp-done p { margin: 0; font-size: 13.5px; }
@@ -628,11 +634,11 @@
       .bday .t-pastel .inv-sub { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; color: #a3766b; }
       .bday .t-pastel .cd div { background: #fff; border: 1px solid #eadfce; color: #5c4a3a; }
       .bday .t-pastel .cd b { color: #a37f2c; font-family: "Cormorant Garamond", serif; font-size: 24px; }
-      .bday .t-pastel .venue a { background: #9db89a; color: #fff; }
+      .bday .t-pastel .venue a, .bday .t-pastel .venue .dir-static { background: #9db89a; color: #fff; }
       .bday .t-pastel .rsvp { background: #fff; border: 1px solid #eadfce; }
       .bday .t-pastel .rsvp h3 { font-family: "Cormorant Garamond", serif; font-size: 23px; }
-      .bday .t-pastel .rsvp input, .bday .t-pastel .rsvp select { border-color: #ddd0ba; }
-      .bday .t-pastel .rsvp button[type="submit"] { background: linear-gradient(160deg,#e0bd68,#c9a24b); color: #fff; }
+      .bday .t-pastel .rsvp input, .bday .t-pastel .rsvp select, .bday .t-pastel .rsvp .field-static { border-color: #ddd0ba; }
+      .bday .t-pastel .rsvp button[type="submit"], .bday .t-pastel .rsvp .submit-static { background: linear-gradient(160deg,#e0bd68,#c9a24b); color: #fff; }
 
       /* B2 · Dinosaur Dig */
       .bday .t-dino { font-family: "Baloo 2", sans-serif; }
@@ -650,11 +656,11 @@
       .bday .t-dino .inv-sub { font-size: 17px; font-weight: 700; color: #e07b1f; }
       .bday .t-dino .cd div { background: #fff; border: 2px solid #cfe0bd; }
       .bday .t-dino .cd b { color: #256b3a; }
-      .bday .t-dino .venue a { background: #f08c28; color: #fff; }
+      .bday .t-dino .venue a, .bday .t-dino .venue .dir-static { background: #f08c28; color: #fff; }
       .bday .t-dino .rsvp { background: #fff; border: 2px solid #cfe0bd; }
       .bday .t-dino .rsvp h3 { font-size: 21px; font-weight: 800; color: #256b3a; }
-      .bday .t-dino .rsvp input, .bday .t-dino .rsvp select { border-color: #c9bd9f; font-family: "Baloo 2", sans-serif; }
-      .bday .t-dino .rsvp button[type="submit"] { background: #2e7d46; color: #fff; }
+      .bday .t-dino .rsvp input, .bday .t-dino .rsvp select, .bday .t-dino .rsvp .field-static { border-color: #c9bd9f; font-family: "Baloo 2", sans-serif; }
+      .bday .t-dino .rsvp button[type="submit"], .bday .t-dino .rsvp .submit-static { background: #2e7d46; color: #fff; }
 
       /* B3 · Trip Around the Sun (Space) */
       .bday .screen.t-space { background: linear-gradient(180deg,#0d1338,#182257 60%,#0d1338); }
@@ -669,12 +675,12 @@
       .bday .t-space .inv-sub { font-size: 16px; color: #aebadd; font-weight: 600; }
       .bday .t-space .cd div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
       .bday .t-space .cd b { color: #4ade80; }
-      .bday .t-space .venue a { background: #4ade80; color: #0b1030; }
+      .bday .t-space .venue a, .bday .t-space .venue .dir-static { background: #4ade80; color: #0b1030; }
       .bday .t-space .rsvp { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
       .bday .t-space .rsvp h3 { font-weight: 800; }
-      .bday .t-space .rsvp input, .bday .t-space .rsvp select { border-color: rgba(255,255,255,.3); background: rgba(11,16,48,.6); }
+      .bday .t-space .rsvp input, .bday .t-space .rsvp select, .bday .t-space .rsvp .field-static { border-color: rgba(255,255,255,.3); background: rgba(11,16,48,.6); }
       .bday .t-space .rsvp select option { color: #111; }
-      .bday .t-space .rsvp button[type="submit"] { background: #4ade80; color: #0b1030; }
+      .bday .t-space .rsvp button[type="submit"], .bday .t-space .rsvp .submit-static { background: #4ade80; color: #0b1030; }
       .bday .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 2.4s ease-in-out infinite; }
       @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
 
@@ -693,12 +699,12 @@
       .bday .t-gold .inv-sub { font-family: "Playfair Display", serif; font-style: italic; font-size: 19px; color: #c9b877; }
       .bday .t-gold .cd div { background: rgba(212,175,55,.08); border: 1px solid rgba(212,175,55,.4); }
       .bday .t-gold .cd b { color: #ecd27c; font-family: "Playfair Display", serif; font-size: 23px; }
-      .bday .t-gold .venue a { background: linear-gradient(160deg,#e8c877,#b8912f); color: #141310; }
+      .bday .t-gold .venue a, .bday .t-gold .venue .dir-static { background: linear-gradient(160deg,#e8c877,#b8912f); color: #141310; }
       .bday .t-gold .rsvp { background: rgba(255,255,255,.04); border: 1px solid rgba(212,175,55,.35); }
       .bday .t-gold .rsvp h3 { font-family: "Playfair Display", serif; font-size: 22px; color: #f3e5b8; }
-      .bday .t-gold .rsvp input, .bday .t-gold .rsvp select { border-color: rgba(212,175,55,.4); background: rgba(0,0,0,.35); }
+      .bday .t-gold .rsvp input, .bday .t-gold .rsvp select, .bday .t-gold .rsvp .field-static { border-color: rgba(212,175,55,.4); background: rgba(0,0,0,.35); }
       .bday .t-gold .rsvp select option { color: #111; }
-      .bday .t-gold .rsvp button[type="submit"] { background: linear-gradient(160deg,#e8c877,#b8912f); color: #141310; }
+      .bday .t-gold .rsvp button[type="submit"], .bday .t-gold .rsvp .submit-static { background: linear-gradient(160deg,#e8c877,#b8912f); color: #141310; }
       .bday .confetti { position: absolute; width: 7px; height: 12px; opacity: .85; }
 
       /* B5 · Neon Disco 21 */
@@ -713,12 +719,12 @@
       .bday .t-neon .inv-sub { font-weight: 700; color: #ffd166; font-size: 16px; }
       .bday .t-neon .cd div { background: rgba(255,46,154,.1); border: 1px solid rgba(41,182,255,.45); }
       .bday .t-neon .cd b { color: #7dd7ff; }
-      .bday .t-neon .venue a { background: linear-gradient(92deg,#ff2e9a,#7b2eff); color: #fff; }
+      .bday .t-neon .venue a, .bday .t-neon .venue .dir-static { background: linear-gradient(92deg,#ff2e9a,#7b2eff); color: #fff; }
       .bday .t-neon .rsvp { background: rgba(255,255,255,.05); border: 1px solid rgba(255,46,154,.4); }
       .bday .t-neon .rsvp h3 { font-family: "Bungee", cursive; font-size: 17px; letter-spacing: .02em; }
-      .bday .t-neon .rsvp input, .bday .t-neon .rsvp select { border-color: rgba(125,215,255,.4); background: rgba(10,10,30,.6); }
+      .bday .t-neon .rsvp input, .bday .t-neon .rsvp select, .bday .t-neon .rsvp .field-static { border-color: rgba(125,215,255,.4); background: rgba(10,10,30,.6); }
       .bday .t-neon .rsvp select option { color: #111; }
-      .bday .t-neon .rsvp button[type="submit"] { background: linear-gradient(92deg,#ff2e9a,#29b6ff); color: #fff; }
+      .bday .t-neon .rsvp button[type="submit"], .bday .t-neon .rsvp .submit-static { background: linear-gradient(92deg,#ff2e9a,#29b6ff); color: #fff; }
 
       /* B6 · Berry Sweet Sixteen */
       .bday .screen.t-berry { background: #fffaf0; }
@@ -734,11 +740,11 @@
       .bday .t-berry .inv-sub { font-family: "Caveat", cursive; font-size: 25px; color: #4c8a3f; }
       .bday .t-berry .cd div { background: #fff; border: 1.5px solid #f0c6cb; }
       .bday .t-berry .cd b { color: #c22438; }
-      .bday .t-berry .venue a { background: #d93b4e; color: #fff; }
+      .bday .t-berry .venue a, .bday .t-berry .venue .dir-static { background: #d93b4e; color: #fff; }
       .bday .t-berry .rsvp { background: #fff; border: 1.5px solid #f0c6cb; }
       .bday .t-berry .rsvp h3 { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 22px; color: #a51f31; }
-      .bday .t-berry .rsvp input, .bday .t-berry .rsvp select { border-color: #e3b7ac; }
-      .bday .t-berry .rsvp button[type="submit"] { background: #4c8a3f; color: #fff; }
+      .bday .t-berry .rsvp input, .bday .t-berry .rsvp select, .bday .t-berry .rsvp .field-static { border-color: #e3b7ac; }
+      .bday .t-berry .rsvp button[type="submit"], .bday .t-berry .rsvp .submit-static { background: #4c8a3f; color: #fff; }
 
       @media (prefers-reduced-motion: reduce) {
         .door, .curtain, .medallion, .ribbon, .sz-door, .sz-seal, .mr-curtain, .mr-moon, .km-gate, .km-medal, .gl-panel, .gl-rose, .nm-cover, .nm-seal, .ws-mandala { transition: none; animation: none; }

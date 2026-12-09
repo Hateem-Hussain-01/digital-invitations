@@ -25,7 +25,7 @@ export default function InviteNotFound() {
         &#10022; &#10087; &#10022;
       </p>
       <h1 className="font-display" style={{ margin: 0, fontSize: 32, color: "#101010" }}>
-        <span className="font-script" style={{ color: "#B78829" }}>
+        <span className="font-script" style={{ color: "#6b4a0e" }}>
           Invitation
         </span>{" "}
         not found

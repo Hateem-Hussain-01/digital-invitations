@@ -403,13 +403,13 @@ export default function CreatePage() {
       <div className="bg-[#F4EFE6]">
         <div className="mx-auto w-full max-w-xl px-4 py-16 sm:px-6">
           <div className="di-card animate-fade-up px-6 py-10 text-center sm:px-10">
-            <span aria-hidden="true" className="text-xl text-[#C8993F]">
+            <span aria-hidden="true" className="text-xl text-[#6b4a0e]">
               ✦
             </span>
             <span className="di-gold-divider mx-auto mt-3 block w-16" />
             <h1 className="font-display mt-4 text-3xl text-[#101010] sm:text-4xl">
               Log in to{" "}
-              <span className="font-script text-[1.15em] text-[#B78829]">create</span>
+              <span className="font-script text-[1.15em] text-[#6b4a0e]">create</span>
             </h1>
             <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-stone-600">
               You need an account to create and save your own invitations. Log
@@ -462,12 +462,12 @@ export default function CreatePage() {
         {editSlug ? (
           <>
             Edit your{" "}
-            <span className="font-script text-[1.15em] text-[#B78829]">invitation</span>
+            <span className="font-script text-[1.15em] text-[#6b4a0e]">invitation</span>
           </>
         ) : (
           <>
             Create your{" "}
-            <span className="font-script text-[1.15em] text-[#B78829]">invitation</span>
+            <span className="font-script text-[1.15em] text-[#6b4a0e]">invitation</span>
           </>
         )}
       </h1>

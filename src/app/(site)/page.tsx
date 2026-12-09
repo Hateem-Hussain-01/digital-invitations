@@ -130,7 +130,7 @@ export default function LandingPage() {
           </div>
           <div className="mt-10 grid gap-10 sm:grid-cols-2">
             <div data-reveal data-reveal-delay="0">
-              <p className="text-sm text-[#b78829]" aria-hidden="true">
+              <p className="text-sm text-[#6b4a0e]" aria-hidden="true">
                 ✦
               </p>
               <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
@@ -142,7 +142,7 @@ export default function LandingPage() {
               </p>
             </div>
             <div data-reveal data-reveal-delay="90">
-              <p className="text-sm text-[#b78829]" aria-hidden="true">
+              <p className="text-sm text-[#6b4a0e]" aria-hidden="true">
                 ✦
               </p>
               <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
@@ -170,7 +170,7 @@ export default function LandingPage() {
           </div>
           <div className="mt-10 grid gap-10 sm:grid-cols-2">
             <div data-reveal data-reveal-delay="0">
-              <p className="text-sm text-[#b78829]" aria-hidden="true">
+              <p className="text-sm text-[#6b4a0e]" aria-hidden="true">
                 ✦
               </p>
               <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">
@@ -182,7 +182,7 @@ export default function LandingPage() {
               </p>
             </div>
             <div data-reveal data-reveal-delay="90">
-              <p className="text-sm text-[#b78829]" aria-hidden="true">
+              <p className="text-sm text-[#6b4a0e]" aria-hidden="true">
                 ✦
               </p>
               <h3 className="font-display mt-2 text-xl font-semibold text-[#101010]">

@@ -73,14 +73,14 @@ export default function LoginPage() {
       <div className="mx-auto flex w-full max-w-md flex-col px-4 py-12 sm:px-6 sm:py-16">
         <div className="di-card animate-fade-up px-6 py-8 sm:px-8">
           <div className="text-center">
-            <span aria-hidden="true" className="text-xl text-[#C8993F]">
+            <span aria-hidden="true" className="text-xl text-[#6b4a0e]">
               ✦
             </span>
             <span className="di-gold-divider mx-auto mt-3 block w-16" />
             <p className="di-eyebrow mt-4">Welcome</p>
             <h1 className="font-display mt-2 text-3xl text-[#101010] sm:text-4xl">
               Welcome{" "}
-              <span className="font-script text-[1.15em] text-[#B78829]">back</span>
+              <span className="font-script text-[1.15em] text-[#6b4a0e]">back</span>
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
               Log in to create and manage your invitations.

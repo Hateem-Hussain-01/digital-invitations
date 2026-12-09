@@ -25,6 +25,11 @@
   --di-gold-mid: #d9b76f;
   --di-gold-pale: #eed591;
   --di-gold-deep: #8f651f;
+  /* Deep bronze gold for TEXT (eyebrows, ornaments, gold accents):
+     7.0:1 on cream #F4EFE6, 8.0:1 on white. Pale/mid golds (#EED591,
+     #E9C979, #D9B76F, #C8993F) are fills/borders/large display only -
+     never small text on a light ground. */
+  --di-gold-text: #6b4a0e;
   --di-gold-antique: #c5aa66;
   --di-gold-light: #e9c979;
   --di-emerald: #0b3d2c;
@@ -153,7 +158,7 @@ body {
 }
 
 .di-input::placeholder {
-  color: #a8a29e;
+  color: #6b5d4f;
 }
 
 .di-input:focus {
@@ -200,7 +205,7 @@ body {
   font-size: 0.8125rem;
   line-height: 1;
   letter-spacing: 0.5em;
-  color: #c8993f;
+  color: var(--di-gold-text);
 }
 
 .di-ornament--left {
@@ -209,10 +214,10 @@ body {
 
 .di-eyebrow {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: #8f651f;
+  color: var(--di-gold-text);
 }
 
 .di-section-title {
@@ -237,7 +242,7 @@ body {
   justify-content: center;
   gap: 0.75rem;
   margin: 1rem auto 0;
-  color: var(--di-gold);
+  color: var(--di-gold-text);
 }
 
 .di-gold-divider::before,

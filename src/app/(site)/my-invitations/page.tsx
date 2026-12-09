@@ -86,7 +86,7 @@ export default function MyInvitationsPage() {
         <p className="di-eyebrow">Your collection</p>
         <h1 className="font-display animate-fade-up mt-2 text-3xl text-[#101010] sm:text-4xl">
           My{" "}
-          <span className="font-script text-[1.15em] text-[#B78829]">Invitations</span>
+          <span className="font-script text-[1.15em] text-[#6b4a0e]">Invitations</span>
         </h1>
         <p className="mt-3 text-base leading-relaxed text-stone-600">
           Every invitation you have created, in one place.
@@ -100,7 +100,7 @@ export default function MyInvitationsPage() {
           </p>
         ) : invitations.length === 0 ? (
           <div className="di-card mt-8 p-8 text-center sm:p-10">
-            <span aria-hidden="true" className="text-xl text-[#C8993F]">
+            <span aria-hidden="true" className="text-xl text-[#6b4a0e]">
               ✦
             </span>
             <span className="di-gold-divider mx-auto mt-3 block w-16" />
