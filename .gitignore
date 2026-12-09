@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+# Decoded binaries — regenerated from the committed *.b64 files by
+# `npm run predev` / `npm run prebuild` (scripts/decode-assets.mjs).
+# Never commit the raw binaries: the GitHub push route accepts text only.
+public/assets/barat/*.webp
+public/fonts/barat/*.woff2

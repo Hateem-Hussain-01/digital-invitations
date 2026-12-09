@@ -1,0 +1,28 @@
+{
+  "name": "digital-invitations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Invitations & Personalized Digital Gifts — wedding and birthday invitation designs with working RSVP",
+  "scripts": {
+    "predev": "node scripts/decode-assets.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/decode-assets.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
