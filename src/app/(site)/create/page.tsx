@@ -746,7 +746,7 @@ export default function CreatePage() {
           <p className="mt-1 text-sm text-stone-500">
             This is how your invitation will look to guests. Empty fields show the design&apos;s sample text for now.
           </p>
-          <div className="di-card mt-3 overflow-hidden">
+          <div className="viewer-scope di-card mt-3 overflow-hidden">
             <TemplateRenderer data={draftData} mode="live" rsvpSlug={draftSlug} />
           </div>
         </section>

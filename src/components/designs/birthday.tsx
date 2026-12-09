@@ -64,9 +64,6 @@ export function Bday1({ data, mode, rsvpSlug, previewHover, preview }: DesignPro
                 <div className="big-one">{d.age}</div>
                 <h3>{d.coverTitle}</h3>
                 <p>{d.coverSub}</p>
-                <svg width="150" height="26" viewBox="0 0 150 26" aria-hidden="true" style={{marginTop: "14px"}}>
-                  <g fill="#ffffff" opacity=".9"><ellipse cx="30" cy="17" rx="26" ry="9"/><ellipse cx="48" cy="12" rx="16" ry="8"/><ellipse cx="105" cy="17" rx="26" ry="9"/><ellipse cx="122" cy="12" rx="15" ry="8"/></g>
-                </svg>
                 <span className="tap-hint"><span className="pulse-dot"></span>Tap to Open</span>
               </div>
               {preview ? <span className="open-btn" aria-hidden="true"></span> : <button className="open-btn" type="button" aria-label={`Open ${n0}'s first birthday invitation`} onClick={() => setManualOpened(true)}></button>}

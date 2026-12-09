@@ -47,7 +47,7 @@ export default async function DesignViewerPage({
   if (!inv || inv.kind === "standalone") notFound();
 
   return (
-    <div className="bg-white">
+    <div className="viewer-scope bg-white">
       <div className="mx-auto w-full max-w-xl px-4 pb-16 pt-10 sm:px-6">
         <Link
           href="/designs"
