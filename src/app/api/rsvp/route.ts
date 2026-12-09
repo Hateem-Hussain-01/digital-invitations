@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { INVITATION_BY_SLUG } from "@/data/invitations";
+import { getInvitationBySlug } from "@/lib/invitations";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -53,11 +54,28 @@ export async function POST(req: Request) {
   } = body as Record<string, unknown>;
 
   // --- server-side validation (never trust the browser) ---
-  const invitation =
+  // A slug may be a static demo invitation (registry) OR a user-created
+  // invitation in the invitations table. Both allow up to 6 guests.
+  // Unknown slug (neither) is still a 400. RSVP stays public — no auth.
+  let invitationSlug: string | undefined;
+  let maxGuests: number | undefined;
+  const staticInvitation =
     typeof invitation_slug === "string"
       ? INVITATION_BY_SLUG[invitation_slug]
       : undefined;
-  if (!invitation) return error("Unknown invitation.");
+  if (staticInvitation) {
+    invitationSlug = staticInvitation.slug;
+    maxGuests = staticInvitation.maxGuests;
+  } else if (typeof invitation_slug === "string") {
+    const userInvitation = await getInvitationBySlug(invitation_slug);
+    if (userInvitation) {
+      invitationSlug = userInvitation.slug;
+      maxGuests = 6;
+    }
+  }
+  if (!invitationSlug || maxGuests === undefined) {
+    return error("Unknown invitation.");
+  }
 
   if (typeof guest_name !== "string" || guest_name.trim().length === 0) {
     return error("Please enter your name.");
@@ -67,7 +85,7 @@ export async function POST(req: Request) {
   const attending = normalizeAttendance(attendance);
   if (!attending) return error("Please choose whether you will be attending.");
 
-  const maxGuests = invitation.maxGuests;
+  const maxGuestsAllowed = maxGuests;
   let count: number;
   if (guest_count === undefined || guest_count === null || guest_count === "") {
     count = attending === "no" ? 0 : 1;
@@ -76,8 +94,8 @@ export async function POST(req: Request) {
     if (!Number.isInteger(count)) return error("Guest count must be a whole number.");
   }
   if (attending === "no") count = 0;
-  if (count < 0 || count > maxGuests) {
-    return error(`This invitation allows up to ${maxGuests} guests.`);
+  if (count < 0 || count > maxGuestsAllowed) {
+    return error(`This invitation allows up to ${maxGuestsAllowed} guests.`);
   }
   if (attending !== "no" && count < 1) {
     return error("Please tell us how many people will be attending.");
@@ -99,7 +117,7 @@ export async function POST(req: Request) {
   }
 
   const row = {
-    invitation_slug: invitation.slug,
+    invitation_slug: invitationSlug,
     guest_name: name,
     attendance: attending,
     guest_count: count,
@@ -124,7 +142,7 @@ export async function POST(req: Request) {
           message: note,
           updated_at: new Date().toISOString(),
         })
-        .eq("invitation_slug", invitation.slug)
+        .eq("invitation_slug", invitationSlug)
         .ilike("guest_name", name);
       if (updateError) {
         console.error("RSVP update failed:", updateError);
@@ -133,7 +151,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         ok: true,
         updated: true,
-        invitation_slug: invitation.slug,
+        invitation_slug: invitationSlug,
         guest_name: name,
         attendance: attending,
         guest_count: count,
@@ -146,7 +164,7 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     updated: false,
-    invitation_slug: invitation.slug,
+    invitation_slug: invitationSlug,
     guest_name: name,
     attendance: attending,
     guest_count: count,

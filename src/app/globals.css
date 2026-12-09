@@ -1,1 +1,87 @@
 @import "tailwindcss";
+
+/* ---- Reusable motion (subtle, mobile-friendly) ---- */
+
+@keyframes di-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes di-fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes di-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes di-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: di-fade-in 0.5s ease both;
+}
+
+.animate-fade-in-down {
+  animation: di-fade-in-down 0.5s ease both;
+}
+
+.animate-fade-up {
+  animation: di-fade-up 0.6s ease both;
+}
+
+.animate-float {
+  animation: di-float 4s ease-in-out infinite;
+}
+
+/* Fade-up on scroll: hidden until it enters the viewport.
+   Uses animation-timeline: view() where supported; otherwise the
+   element simply fades up once on load (fallback below). */
+.reveal {
+  animation: di-fade-up 0.6s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 80%;
+}
+
+@supports not (animation-timeline: view()) {
+  .reveal {
+    animation-timeline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-down,
+  .animate-fade-up,
+  .animate-float,
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
