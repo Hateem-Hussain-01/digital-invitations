@@ -14,14 +14,6 @@ import { TemplateRenderer } from "@/components/TemplateRenderer";
 const FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Amiri:wght@400;700&family=Public+Sans:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Exo+2:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Bungee&family=DM+Serif+Display&family=Caveat:wght@600;700&family=Jost:wght@400;500;600&display=swap";
 
-const inputClass =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-900 outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20";
-const labelClass = "mb-1 block text-sm font-semibold text-stone-700";
-const btnPrimary =
-  "rounded-full bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700 disabled:opacity-50";
-const btnGhost =
-  "rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50";
-
 interface EventRow {
   name: string;
   date: string;
@@ -275,7 +267,7 @@ export default function CreatePage() {
     const names = [name1.trim(), name2.trim()].filter(Boolean);
     if (names.length === 0) return "Please enter at least one name.";
     if (kind === "birthday" && names.length > 1)
-      return "A birthday invitation has 1 name.";
+      return "A birthday invitation has only one name.";
     if (events.length === 0) return "Please add at least one event.";
     for (const row of events) {
       if (!row.name.trim() || !row.date || !row.venue.trim())
@@ -408,27 +400,50 @@ export default function CreatePage() {
   // ---- Login gate: the "Login to Create" rule ----
   if (authStatus === "logged-out") {
     return (
-      <div className="mx-auto w-full max-w-xl px-4 py-16 text-center sm:px-6">
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-          Login to Create
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-stone-600">
-          You need an account to create your own invitation. Log in or sign up
-          — it&apos;s free — and your designs will be saved to your account.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/login?next=/create" className={btnPrimary}>
-            Log in
-          </Link>
-          <Link href="/signup" className={btnGhost}>
-            Sign up
-          </Link>
+      <div className="bg-[#F4EFE6]">
+        <div className="mx-auto w-full max-w-xl px-4 py-16 sm:px-6">
+          <div className="di-card animate-fade-up px-6 py-10 text-center sm:px-10">
+            <span aria-hidden="true" className="text-xl text-[#C8993F]">
+              ✦
+            </span>
+            <span className="di-gold-divider mx-auto mt-3 block w-16" />
+            <h1 className="font-display mt-4 text-3xl text-[#101010] sm:text-4xl">
+              Log in to{" "}
+              <span className="font-script text-[1.15em] text-[#B78829]">create</span>
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-stone-600">
+              You need an account to create and save your own invitations. Log
+              in or sign up — it&apos;s free — and your designs will be saved
+              to your account.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/login?next=/create" className="di-btn-crimson">
+                Log in
+              </Link>
+              <Link href="/signup" className="di-btn-outline">
+                Sign up
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     );
   }
 
+  // Step indicator: 1 once details are being filled, 3 once published.
+  const currentStep = published
+    ? 3
+    : name1.trim() || events.some((e) => e.date || e.venue.trim() || e.name.trim())
+      ? 2
+      : 1;
+  const steps = [
+    { n: 1, label: "Choose a design" },
+    { n: 2, label: "Add your details" },
+    { n: 3, label: "Preview & publish" },
+  ];
+
   return (
+    <div className="bg-[#F4EFE6]">
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       {/* Template CSS + fonts for the live preview. The barat / gold-envelope
           stylesheets set body{display:flex; overflow:hidden} for their
@@ -442,30 +457,68 @@ export default function CreatePage() {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link href={FONTS_HREF} rel="stylesheet" />
 
-      <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-        {editSlug ? "Edit your invitation" : "Create your invitation"}
+      <p className="di-eyebrow">{editSlug ? "Edit invitation" : "Invitation creator"}</p>
+      <h1 className="font-display mt-2 text-3xl text-[#101010] sm:text-4xl">
+        {editSlug ? (
+          <>
+            Edit your{" "}
+            <span className="font-script text-[1.15em] text-[#B78829]">invitation</span>
+          </>
+        ) : (
+          <>
+            Create your{" "}
+            <span className="font-script text-[1.15em] text-[#B78829]">invitation</span>
+          </>
+        )}
       </h1>
       <p className="mt-2 text-base text-stone-600">
         Pick a design, fill in your own details, and publish — free.
       </p>
 
+      {/* Step indicator */}
+      <ol className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="Creation steps">
+        {steps.map((step, i) => (
+          <li key={step.n} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-[#E7DCBD] sm:w-10" />}
+            <span
+              aria-current={currentStep === step.n ? "step" : undefined}
+              className={`flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold ${
+                step.n <= currentStep
+                  ? "border-[#A31621] bg-[#A31621] text-white ring-2 ring-[#EED591]"
+                  : "border-stone-300 bg-white text-stone-500"
+              }`}
+            >
+              {step.n}
+            </span>
+            <span
+              className={`text-sm ${
+                step.n === currentStep ? "font-semibold text-[#101010]" : "text-stone-500"
+              }`}
+            >
+              {step.label}
+            </span>
+          </li>
+        ))}
+      </ol>
+
       {/* Step 1 — template picker */}
-      <section className="mt-8">
-        <h2 className="text-lg font-bold text-stone-900">Step 1 — Choose a design</h2>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <section className="mt-10">
+        <p className="di-eyebrow">Step 1</p>
+        <h2 className="di-section-title">Choose a design</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {Object.entries(SAMPLE_DATA).map(([key, s]) => (
             <button
               key={key}
               type="button"
               onClick={() => changeTemplate(key)}
               aria-pressed={template === key}
-              className={`rounded-xl border p-3 text-left transition ${
+              className={`di-card p-3 text-left transition sm:p-4 ${
                 template === key
-                  ? "border-amber-600 bg-amber-50 ring-2 ring-amber-600/30"
-                  : "border-stone-200 bg-white hover:border-amber-600"
+                  ? "ring-2 ring-[#C8993F]"
+                  : "hover:border-[#C8993F]"
               }`}
             >
-              <span className="block text-sm font-bold text-stone-900">{s.title}</span>
+              <span className="block text-sm font-bold text-[#101010]">{s.title}</span>
               <span className="mt-0.5 block text-xs capitalize text-stone-500">
                 {s.kind === "wedding" ? "Wedding" : "Birthday"}
               </span>
@@ -477,36 +530,37 @@ export default function CreatePage() {
       <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
         {/* Step 2 — form */}
         <section>
-          <h2 className="text-lg font-bold text-stone-900">Step 2 — Your details</h2>
+          <p className="di-eyebrow">Step 2</p>
+          <h2 className="di-section-title">Your details</h2>
           <div className="mt-4 flex flex-col gap-4">
             {kind === "wedding" ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className={labelClass}>First name *</span>
-                  <input value={name1} onChange={(e) => setName1(e.target.value)} className={inputClass} placeholder="e.g. Zain" />
+                  <span className="di-label">First name *</span>
+                  <input value={name1} onChange={(e) => setName1(e.target.value)} className="di-input" placeholder="e.g. Zain" />
                 </label>
                 <label className="block">
-                  <span className={labelClass}>Second name</span>
-                  <input value={name2} onChange={(e) => setName2(e.target.value)} className={inputClass} placeholder="e.g. Anaya" />
+                  <span className="di-label">Second name</span>
+                  <input value={name2} onChange={(e) => setName2(e.target.value)} className="di-input" placeholder="e.g. Anaya" />
                 </label>
               </div>
             ) : (
               <label className="block">
-                <span className={labelClass}>Celebrant&apos;s name *</span>
-                <input value={name1} onChange={(e) => setName1(e.target.value)} className={inputClass} placeholder="e.g. Ayaan" />
+                <span className="di-label">Celebrant&apos;s name *</span>
+                <input value={name1} onChange={(e) => setName1(e.target.value)} className="di-input" placeholder="e.g. Ayaan" />
               </label>
             )}
 
             {kind === "birthday" && (
               <label className="block max-w-40">
-                <span className={labelClass}>Age</span>
+                <span className="di-label">Age</span>
                 <input
                   type="number"
                   min={1}
                   max={150}
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  className={inputClass}
+                  className="di-input"
                   placeholder="e.g. 5"
                 />
               </label>
@@ -516,22 +570,22 @@ export default function CreatePage() {
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className={labelClass}>Full name (optional)</span>
-                    <input value={fullName1} onChange={(e) => setFullName1(e.target.value)} className={inputClass} placeholder="Your full name" />
+                    <span className="di-label">Full name (optional)</span>
+                    <input value={fullName1} onChange={(e) => setFullName1(e.target.value)} className="di-input" placeholder="Your full name" />
                   </label>
                   <label className="block">
-                    <span className={labelClass}>Full name (optional)</span>
-                    <input value={fullName2} onChange={(e) => setFullName2(e.target.value)} className={inputClass} placeholder="Your partner's full name" />
+                    <span className="di-label">Full name (optional)</span>
+                    <input value={fullName2} onChange={(e) => setFullName2(e.target.value)} className="di-input" placeholder="Your partner's full name" />
                   </label>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className={labelClass}>Parent (optional)</span>
-                    <input value={parent1} onChange={(e) => setParent1(e.target.value)} className={inputClass} placeholder="e.g. Mr. & Mrs. Ahmed" />
+                    <span className="di-label">Parent (optional)</span>
+                    <input value={parent1} onChange={(e) => setParent1(e.target.value)} className="di-input" placeholder="e.g. Mr. & Mrs. Ahmed" />
                   </label>
                   <label className="block">
-                    <span className={labelClass}>Parent (optional)</span>
-                    <input value={parent2} onChange={(e) => setParent2(e.target.value)} className={inputClass} placeholder="e.g. Mr. & Mrs. Khan" />
+                    <span className="di-label">Parent (optional)</span>
+                    <input value={parent2} onChange={(e) => setParent2(e.target.value)} className="di-input" placeholder="e.g. Mr. & Mrs. Khan" />
                   </label>
                 </div>
                 <p className="-mt-2 text-xs text-stone-500">
@@ -541,37 +595,37 @@ export default function CreatePage() {
             )}
 
             <label className="block">
-              <span className={labelClass}>Personal message (optional)</span>
+              <span className="di-label">Personal message (optional)</span>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={3}
-                className={inputClass}
+                className="di-input"
                 placeholder="A few warm words for your guests…"
               />
             </label>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className={labelClass}>Contact phone (optional)</span>
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="e.g. 0300 1234567" />
+                <span className="di-label">Contact phone (optional)</span>
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} className="di-input" placeholder="e.g. 0300 1234567" />
               </label>
               <label className="block">
-                <span className={labelClass}>Contact email (optional)</span>
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="you@example.com" />
+                <span className="di-label">Contact email (optional)</span>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="di-input" placeholder="you@example.com" />
               </label>
             </div>
 
             <div>
-              <span className={labelClass}>Events *</span>
+              <span className="di-label">Events *</span>
               <div className="flex flex-col gap-3">
                 {events.map((row, i) => (
-                  <div key={i} className="rounded-xl border border-stone-200 bg-white p-3">
+                  <div key={i} className="di-card p-3">
                     <div className="grid gap-2 sm:grid-cols-2">
                       <input
                         value={row.name}
                         onChange={(e) => updateEvent(i, { name: e.target.value })}
-                        className={inputClass}
+                        className="di-input"
                         placeholder="Event name"
                         aria-label={`Event ${i + 1} name`}
                       />
@@ -579,20 +633,20 @@ export default function CreatePage() {
                         type="date"
                         value={row.date}
                         onChange={(e) => updateEvent(i, { date: e.target.value })}
-                        className={inputClass}
+                        className="di-input"
                         aria-label={`Event ${i + 1} date`}
                       />
                       <input
                         value={row.time}
                         onChange={(e) => updateEvent(i, { time: e.target.value })}
-                        className={inputClass}
+                        className="di-input"
                         placeholder="Time (e.g. 7:30 PM)"
                         aria-label={`Event ${i + 1} time`}
                       />
                       <input
                         value={row.venue}
                         onChange={(e) => updateEvent(i, { venue: e.target.value })}
-                        className={inputClass}
+                        className="di-input"
                         placeholder="Venue"
                         aria-label={`Event ${i + 1} venue`}
                       />
@@ -600,7 +654,7 @@ export default function CreatePage() {
                     <input
                       value={row.mapUrl}
                       onChange={(e) => updateEvent(i, { mapUrl: e.target.value })}
-                      className={`${inputClass} mt-2`}
+                      className="di-input mt-2"
                       placeholder="Map link (optional)"
                       aria-label={`Event ${i + 1} map link`}
                     />
@@ -609,7 +663,7 @@ export default function CreatePage() {
                         type="button"
                         onClick={() => setEvents((rows) => rows.filter((_, j) => j !== i))}
                         disabled={events.length <= 1}
-                        className="text-sm font-semibold text-red-700 hover:text-red-800 disabled:opacity-40"
+                        className="text-sm font-semibold text-[#BB253C] hover:text-[#8F651F] disabled:opacity-40"
                       >
                         Remove event
                       </button>
@@ -622,7 +676,7 @@ export default function CreatePage() {
                 onClick={() =>
                   setEvents((rows) => [...rows, { name: "", date: "", time: "", venue: "", mapUrl: "" }])
                 }
-                className={`${btnGhost} mt-3`}
+                className="di-btn-outline mt-3"
               >
                 + Add event
               </button>
@@ -631,18 +685,19 @@ export default function CreatePage() {
 
           {/* Step 3 — publish */}
           <section className="mt-10">
-            <h2 className="text-lg font-bold text-stone-900">Step 3 — Publish</h2>
+            <p className="di-eyebrow">Step 3</p>
+            <h2 className="di-section-title">Publish</h2>
             {editSlug ? (
               <p className="mt-2 text-sm text-stone-600">
-                Editing: <span className="font-mono font-semibold text-stone-900">/invite/{editSlug}</span>
+                Editing: <span className="font-mono font-semibold text-[#101010]">/invite/{editSlug}</span>
               </p>
             ) : (
               <label className="mt-3 block max-w-sm">
-                <span className={labelClass}>Link name (optional)</span>
+                <span className="di-label">Link name (optional)</span>
                 <input
                   value={slugInput}
                   onChange={(e) => setSlugInput(e.target.value)}
-                  className={inputClass}
+                  className="di-input"
                   placeholder="e.g. zain-anaya-wedding"
                 />
                 <span className="mt-1 block text-xs text-stone-500">
@@ -657,7 +712,7 @@ export default function CreatePage() {
               </p>
             )}
 
-            <button type="button" onClick={handlePublish} disabled={saving} className={`${btnPrimary} mt-4`}>
+            <button type="button" onClick={handlePublish} disabled={saving} className="di-btn-gold mt-4">
               {saving ? "Publishing…" : editSlug ? "Save changes" : "Publish invitation"}
             </button>
 
@@ -669,13 +724,13 @@ export default function CreatePage() {
                   {published.inviteUrl}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={copyLink} className={btnGhost}>
+                  <button type="button" onClick={copyLink} className="di-btn-outline">
                     {copied ? "Copied!" : "Copy link"}
                   </button>
-                  <Link href={published.inviteUrl} className={btnPrimary}>
+                  <Link href={published.inviteUrl} className="di-btn-gold">
                     View invitation
                   </Link>
-                  <Link href="/my-invitations" className={btnGhost}>
+                  <Link href="/my-invitations" className="di-btn-outline">
                     My Invitations
                   </Link>
                 </div>
@@ -686,15 +741,17 @@ export default function CreatePage() {
 
         {/* Live preview */}
         <section className="lg:sticky lg:top-24">
-          <h2 className="text-lg font-bold text-stone-900">Live preview</h2>
+          <p className="di-eyebrow">Preview</p>
+          <h2 className="di-section-title">Live preview</h2>
           <p className="mt-1 text-sm text-stone-500">
             This is how your invitation will look to guests. Empty fields show the design&apos;s sample text for now.
           </p>
-          <div className="mt-3 overflow-hidden rounded-xl border border-stone-200 bg-white">
+          <div className="di-card mt-3 overflow-hidden">
             <TemplateRenderer data={draftData} mode="live" rsvpSlug={draftSlug} />
           </div>
         </section>
       </div>
+    </div>
     </div>
   );
 }
