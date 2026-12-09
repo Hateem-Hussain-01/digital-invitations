@@ -19,8 +19,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const invitation = await getInvitationBySlug(slug);
+  // Call notFound() here (before streaming starts) so unknown slugs return
+  // a real 404 status: with loading.tsx present, the page-level notFound()
+  // runs after the stream has already begun with a 200.
+  if (!invitation) notFound();
   return {
-    title: invitation ? invitation.data.title : "Invitation not found",
+    title: invitation.data.title,
     robots: { index: false, follow: false },
   };
 }

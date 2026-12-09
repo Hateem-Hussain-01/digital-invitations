@@ -2,32 +2,53 @@ import type { Metadata } from "next";
 import { DesignGallery } from "@/components/TemplateRenderer";
 
 export const metadata: Metadata = {
-  title: "All Designs — Digital Invitations",
+  title: "Wedding Invitations — Digital Invitations",
   description:
     "Browse all wedding and birthday invitation designs. Tap any design to open it and try it like a guest would.",
   openGraph: {
-    title: "All Designs — Digital Invitations",
+    title: "Wedding Invitations — Digital Invitations",
     description:
       "Browse all wedding and birthday invitation designs. Tap any design to open it and try it like a guest would.",
     type: "website",
   },
 };
 
-export default function DesignsPage() {
+type GalleryCategory = "all" | "wedding" | "birthday";
+
+function parseCategory(value: string | undefined): GalleryCategory {
+  if (value === "wedding" || value === "birthday") return value;
+  return "all";
+}
+
+export default async function DesignsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; category?: string }>;
+}) {
+  const params = await searchParams;
+  const initialSearch = params.search ?? "";
+  const initialCategory = parseCategory(params.category);
+
   return (
-    <div className="overflow-x-hidden">
-      <div className="mx-auto w-full max-w-4xl px-4 pt-12 text-center sm:px-6 sm:pt-16">
-        <h1 className="animate-fade-up text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-          All Designs
-        </h1>
-        <p className="animate-fade-up mx-auto mt-3 max-w-xl text-base leading-relaxed text-stone-600">
-          Wedding and birthday invitations in one place — tap any design to
-          open it, watch the countdown, and try the RSVP.
-        </p>
-      </div>
-      <div className="reveal">
-        <DesignGallery />
-      </div>
+    <div className="overflow-x-hidden bg-white">
+      <section className="bg-[#F4EFE6]">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <p className="di-eyebrow">Our collection</p>
+          <h1 className="font-display mt-3 text-4xl leading-tight font-bold tracking-tight text-[#101010] sm:text-5xl">
+            Wedding Invitations
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6b5d4f]">
+            Beautiful digital invitations — free forever. Pick a design, add
+            your details, and share the link.
+          </p>
+        </div>
+      </section>
+      <section className="border-t border-[#eeeeee] py-6">
+        <DesignGallery
+          initialSearch={initialSearch}
+          initialCategory={initialCategory}
+        />
+      </section>
     </div>
   );
 }

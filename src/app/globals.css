@@ -1,5 +1,265 @@
 @import "tailwindcss";
 
+/* ---- Digital Invitations design tokens ----
+   Pixel-sampled from the live invitation templates
+   (see ~/workspace/wedding-designs/design-language.md). */
+
+:root {
+  --di-red: #bb253c;
+  --di-crimson: #660101;
+  --di-maroon: #1c0205;
+  --di-red-deep: #8d2427;
+  --di-wax: #a31621;
+  --di-pill-red: #8d202e;
+  --di-brown: #271207;
+  --di-cream-gold: #f9eecb;
+  --di-cream-gold-2: #fbf1d7;
+  --di-page-cream: #f9eac2;
+  --di-plaque: #fcf2d7;
+  --di-gold-leaf: #e8c96a;
+  --di-gold-script: #b78829;
+  --di-lantern: #b49241;
+  --di-filigree: #a6772a;
+  --di-script-gold-dark: #bb844a;
+  --di-gold: #c8993f;
+  --di-gold-mid: #d9b76f;
+  --di-gold-pale: #eed591;
+  --di-gold-deep: #8f651f;
+  --di-gold-antique: #c5aa66;
+  --di-gold-light: #e9c979;
+  --di-emerald: #0b3d2c;
+  --di-emerald-deep: #06231a;
+  --di-rose: #bb253c;
+  --di-cream: #f4efe6;
+  --di-ivory: #fcf9f2;
+  --di-ink: #101010;
+  --di-muted: #6b5d4f;
+}
+
+/* ---- Fonts ---- */
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.font-script {
+  font-family: var(--font-script), "Snell Roundhand", cursive;
+  font-weight: 400;
+}
+
+body {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--di-cream);
+  color: var(--di-ink);
+}
+
+/* ---- Buttons ---- */
+
+.di-btn-gold,
+.di-btn-red,
+.di-btn-crimson,
+.di-btn-outline,
+.di-btn-light {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.di-btn-gold {
+  background: linear-gradient(135deg, #e9c979 0%, #c8993f 100%);
+  color: #151108;
+  box-shadow: 0 4px 14px rgba(200, 153, 63, 0.35);
+}
+
+.di-btn-gold:hover {
+  background: linear-gradient(135deg, #eed591 0%, #d9b76f 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(200, 153, 63, 0.4);
+}
+
+.di-btn-red {
+  background-color: var(--di-wax);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(163, 22, 33, 0.35);
+}
+
+.di-btn-red:hover {
+  background-color: #7e1019;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(163, 22, 33, 0.4);
+}
+
+.di-btn-crimson {
+  background-color: var(--di-crimson);
+  color: var(--di-cream-gold);
+  box-shadow: 0 4px 14px rgba(102, 1, 1, 0.35);
+}
+
+.di-btn-crimson:hover {
+  background-color: #4d0101;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(102, 1, 1, 0.4);
+}
+
+.di-btn-outline {
+  background-color: var(--di-ivory);
+  color: var(--di-gold-deep);
+  border: 1px solid var(--di-gold);
+}
+
+.di-btn-outline:hover {
+  background-color: var(--di-cream);
+  border-color: var(--di-gold-deep);
+  color: var(--di-gold-deep);
+  transform: translateY(-1px);
+}
+
+.di-btn-light {
+  background-color: #f4efe6;
+  color: #06231a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.di-btn-light:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ---- Forms ---- */
+
+.di-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e7dcbd;
+  background-color: var(--di-ivory);
+  padding: 0.625rem 0.75rem;
+  color: var(--di-ink);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.di-input::placeholder {
+  color: #a8a29e;
+}
+
+.di-input:focus {
+  border-color: var(--di-gold);
+  box-shadow: 0 0 0 3px rgba(200, 153, 63, 0.25);
+}
+
+.di-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--di-ink);
+}
+
+/* ---- Cards, eyebrows, section headers ---- */
+
+.di-card {
+  border-radius: 1rem;
+  border: 1px solid #e7dcbd;
+  background-color: var(--di-plaque);
+  box-shadow: 0 2px 10px rgba(16, 16, 16, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.di-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 153, 63, 0.5);
+  box-shadow: 0 12px 28px rgba(16, 16, 16, 0.1);
+}
+
+/* Script accent on dark grounds: Barat gold script #BB844A. */
+.font-script--light {
+  color: var(--di-script-gold-dark);
+}
+
+/* Gold Envelope heading ornament: "✦ ❦ ✦" above section headers. */
+.di-ornament {
+  margin-bottom: 0.75rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: 0.5em;
+  color: #c8993f;
+}
+
+.di-ornament--left {
+  text-align: left;
+}
+
+.di-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8f651f;
+}
+
+.di-section-title {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  color: #101010;
+}
+
+@media (min-width: 640px) {
+  .di-section-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+.di-gold-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem auto 0;
+  color: var(--di-gold);
+}
+
+.di-gold-divider::before,
+.di-gold-divider::after {
+  content: "";
+  display: block;
+  height: 0;
+  width: 3rem;
+  border-top: 3px double #c8993f;
+}
+
+.di-gold-divider span {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.di-gold-divider--left {
+  margin-left: 0;
+  margin-right: 0;
+  justify-content: flex-start;
+}
+
 /* ---- Reusable motion (subtle, mobile-friendly) ---- */
 
 @keyframes di-fade-in {
@@ -43,6 +303,15 @@
   }
 }
 
+@keyframes di-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-fade-in {
   animation: di-fade-in 0.5s ease both;
 }
@@ -57,6 +326,23 @@
 
 .animate-float {
   animation: di-float 4s ease-in-out infinite;
+}
+
+/* Slow, tasteful gold shimmer for display text only. */
+.di-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--di-gold) 20%,
+    var(--di-gold-light) 40%,
+    #eed591 50%,
+    var(--di-gold-light) 60%,
+    var(--di-gold) 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: di-shimmer 6s linear infinite;
 }
 
 /* Fade-up on scroll: hidden until it enters the viewport.
@@ -79,9 +365,15 @@
   .animate-fade-in-down,
   .animate-fade-up,
   .animate-float,
+  .di-shimmer,
   .reveal {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .di-shimmer {
+    color: var(--di-gold);
+    -webkit-text-fill-color: var(--di-gold);
   }
 }

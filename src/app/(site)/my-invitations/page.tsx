@@ -81,75 +81,83 @@ export default function MyInvitationsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-      <h1 className="animate-fade-up text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
-        My Invitations
-      </h1>
-      <p className="mt-3 text-base leading-relaxed text-stone-600">
-        Every invitation you have created, in one place.
-      </p>
-
-      {status === "loading" ? (
-        <p className="mt-8 text-stone-600">Loading…</p>
-      ) : error ? (
-        <p role="alert" className="mt-8 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">
-          {error}
+    <div className="bg-[#F4EFE6]">
+      <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <p className="di-eyebrow">Your collection</p>
+        <h1 className="font-display animate-fade-up mt-2 text-3xl text-[#101010] sm:text-4xl">
+          My{" "}
+          <span className="font-script text-[1.15em] text-[#B78829]">Invitations</span>
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-stone-600">
+          Every invitation you have created, in one place.
         </p>
-      ) : invitations.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-stone-200 bg-white p-8 text-center">
-          <p className="text-base text-stone-700">You haven&apos;t created an invitation yet.</p>
-          <Link
-            href="/create"
-            className="mt-4 inline-block rounded-full bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-700"
-          >
-            Create your first invitation
-          </Link>
-        </div>
-      ) : (
-        <ul className="mt-8 flex flex-col gap-4">
-          {invitations.map((inv) => (
-            <li
-              key={inv.slug}
-              className="rounded-xl border border-stone-200 bg-white p-4 sm:p-5"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <h2 className="text-lg font-bold text-stone-900">{inv.title}</h2>
-                  <p className="mt-0.5 text-sm text-stone-500">
-                    {SAMPLE_DATA[inv.template]?.title ?? inv.template} ·{" "}
-                    {inv.kind === "wedding" ? "Wedding" : "Birthday"} · Created{" "}
-                    {formatDate(inv.created_at)}
-                  </p>
-                  <p className="mt-1 break-all font-mono text-xs text-stone-500">
-                    /invite/{inv.slug}
-                  </p>
+
+        {status === "loading" ? (
+          <p className="mt-8 text-stone-600">Loading…</p>
+        ) : error ? (
+          <p role="alert" className="mt-8 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">
+            {error}
+          </p>
+        ) : invitations.length === 0 ? (
+          <div className="di-card mt-8 p-8 text-center sm:p-10">
+            <span aria-hidden="true" className="text-xl text-[#C8993F]">
+              ✦
+            </span>
+            <span className="di-gold-divider mx-auto mt-3 block w-16" />
+            <p className="font-display mt-4 text-2xl text-[#101010]">
+              No invitations yet
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">
+              You haven&apos;t created an invitation yet. Choose a design and
+              make your first one — it only takes a few minutes.
+            </p>
+            <Link href="/create" className="di-btn-gold mt-6 inline-block">
+              Create your first invitation
+            </Link>
+          </div>
+        ) : (
+          <ul className="mt-8 flex flex-col gap-4">
+            {invitations.map((inv) => (
+              <li key={inv.slug} className="di-card p-4 sm:p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-xl text-[#101010]">{inv.title}</h2>
+                    <p className="mt-0.5 text-sm text-stone-500">
+                      {SAMPLE_DATA[inv.template]?.title ?? inv.template} ·{" "}
+                      {inv.kind === "wedding" ? "Wedding" : "Birthday"} · Created{" "}
+                      {formatDate(inv.created_at)}
+                    </p>
+                    <p className="mt-1 break-all font-mono text-xs text-stone-500">
+                      /invite/{inv.slug}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/invite/${inv.slug}`}
+                      className="di-btn-outline px-3 py-1.5 text-xs"
+                    >
+                      View
+                    </Link>
+                    <Link
+                      href={`/create?edit=${encodeURIComponent(inv.slug)}`}
+                      className="di-btn-outline px-3 py-1.5 text-xs"
+                    >
+                      Edit
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => copyLink(inv.slug)}
+                      className="di-btn-outline px-3 py-1.5 text-xs"
+                    >
+                      {copiedSlug === inv.slug ? "Copied!" : "Copy link"}
+                    </button>
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Link
-                    href={`/invite/${inv.slug}`}
-                    className="rounded-full bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-700"
-                  >
-                    View
-                  </Link>
-                  <Link
-                    href={`/create?edit=${encodeURIComponent(inv.slug)}`}
-                    className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50"
-                  >
-                    Edit
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => copyLink(inv.slug)}
-                    className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-50"
-                  >
-                    {copiedSlug === inv.slug ? "Copied!" : "Copy link"}
-                  </button>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
